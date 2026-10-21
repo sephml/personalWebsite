@@ -28,12 +28,15 @@ function NavBar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  useEffect(() => { setIsOpen(false); }, [location]);
+  useEffect(() => {
+    setIsOpen(false);
+  }, [location]);
 
   const isActive = (path) => location.pathname === path;
 
   return (
     <nav
+      className="home-navigation"
       style={{
         position: "fixed",
         top: 0,
@@ -47,10 +50,18 @@ function NavBar() {
       }}
     >
       <div className="container-custom">
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", height: "68px" }}>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            height: "68px",
+          }}
+        >
           {/* Logo */}
           <Link
             to="/"
+            className="home-nav-logo"
             style={{
               fontFamily: "'JetBrains Mono', monospace",
               fontWeight: 600,
@@ -71,6 +82,7 @@ function NavBar() {
                 <Link
                   key={item.path}
                   to={item.path}
+                  aria-current={isActive(item.path) ? "page" : undefined}
                   style={{
                     display: "flex",
                     alignItems: "center",
@@ -80,8 +92,12 @@ function NavBar() {
                     fontSize: "0.875rem",
                     fontWeight: isActive(item.path) ? 600 : 400,
                     color: isActive(item.path) ? "#10b981" : "#888888",
-                    background: isActive(item.path) ? "rgba(16,185,129,0.08)" : "transparent",
-                    border: isActive(item.path) ? "1px solid rgba(16,185,129,0.2)" : "1px solid transparent",
+                    background: isActive(item.path)
+                      ? "rgba(16,185,129,0.08)"
+                      : "transparent",
+                    border: isActive(item.path)
+                      ? "1px solid rgba(16,185,129,0.2)"
+                      : "1px solid transparent",
                     transition: "all 0.15s ease",
                     textDecoration: "none",
                   }}
@@ -108,6 +124,9 @@ function NavBar() {
           {/* Mobile toggle */}
           <button
             onClick={() => setIsOpen(!isOpen)}
+            aria-label={isOpen ? "Close navigation" : "Open navigation"}
+            aria-expanded={isOpen}
+            aria-controls="mobile-navigation"
             className="md:hidden"
             style={{
               background: "none",
@@ -126,6 +145,8 @@ function NavBar() {
       {/* Mobile menu */}
       <div
         className="md:hidden"
+        id="mobile-navigation"
+        inert={!isOpen ? "" : undefined}
         style={{
           maxHeight: isOpen ? "500px" : "0",
           overflow: "hidden",
@@ -141,6 +162,7 @@ function NavBar() {
               <Link
                 key={item.path}
                 to={item.path}
+                aria-current={isActive(item.path) ? "page" : undefined}
                 style={{
                   display: "flex",
                   alignItems: "center",
@@ -150,7 +172,9 @@ function NavBar() {
                   fontSize: "0.9rem",
                   fontWeight: isActive(item.path) ? 600 : 400,
                   color: isActive(item.path) ? "#10b981" : "#888888",
-                  background: isActive(item.path) ? "rgba(16,185,129,0.08)" : "transparent",
+                  background: isActive(item.path)
+                    ? "rgba(16,185,129,0.08)"
+                    : "transparent",
                   marginBottom: "4px",
                   textDecoration: "none",
                   transition: "all 0.15s ease",

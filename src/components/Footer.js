@@ -1,102 +1,55 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { AiFillGithub } from "react-icons/ai";
 import { FaLinkedinIn } from "react-icons/fa";
+import { HiArrowUpRight, HiArrowUp } from "react-icons/hi2";
 
-function Footer() {
-  const year = new Date().getFullYear();
-
+export default function Footer() {
   return (
-    <footer
-      style={{
-        borderTop: "1px solid #1c1c1c",
-        position: "relative",
-        zIndex: 10,
-        background: "#060606",
-      }}
-    >
-      <div
-        className="container-custom"
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          gap: "16px",
-          padding: "32px 16px",
-        }}
-      >
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            flexWrap: "wrap",
-            gap: "16px",
-          }}
-        >
-          {/* Logo */}
-          <span
-            style={{
-              fontFamily: "'JetBrains Mono', monospace",
-              fontWeight: 600,
-              fontSize: "0.95rem",
-              color: "#10b981",
-            }}
-          >
-            sep.aminian
-          </span>
-
-          {/* Social */}
-          <div style={{ display: "flex", gap: "10px" }}>
-            {[
-              { href: "https://github.com/sephml", icon: AiFillGithub, label: "GitHub" },
-              { href: "https://www.linkedin.com/in/amirsepehr-aminian/", icon: FaLinkedinIn, label: "LinkedIn" },
-            ].map(({ href, icon: Icon, label }) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={label}
-                style={{
-                  width: "36px",
-                  height: "36px",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  borderRadius: "8px",
-                  border: "1px solid #252525",
-                  color: "#555555",
-                  fontSize: "1.05rem",
-                  transition: "all 0.15s ease",
-                  textDecoration: "none",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.color = "#10b981";
-                  e.currentTarget.style.borderColor = "rgba(16,185,129,0.3)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.color = "#555555";
-                  e.currentTarget.style.borderColor = "#252525";
-                }}
-              >
-                <Icon />
-              </a>
-            ))}
+    <footer className="portfolio-footer">
+      <div className="home-shell">
+        <div className="portfolio-footer-top">
+          <Link to="/" className="portfolio-footer-brand">
+            sep<span>.</span>aminian
+          </Link>
+          <div className="portfolio-footer-links">
+            <a
+              href="https://github.com/sephml"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <AiFillGithub /> GitHub <HiArrowUpRight />
+            </a>
+            <a
+              href="https://www.linkedin.com/in/amirsepehr-aminian/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <FaLinkedinIn /> LinkedIn <HiArrowUpRight />
+            </a>
           </div>
-
-          {/* Copyright */}
-          <span
-            style={{
-              fontSize: "0.78rem",
-              color: "#555555",
-              fontFamily: "'JetBrains Mono', monospace",
-            }}
-          >
-            © {year} Sep Aminian
+        </div>
+        <div className="portfolio-footer-bottom">
+          <span>© {new Date().getFullYear()} Sep Aminian</span>
+          <span>
+            London, UK <span aria-hidden="true">↗</span>
           </span>
+          <button
+            type="button"
+            onClick={() =>
+              window.scrollTo({
+                top: 0,
+                behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
+                  .matches
+                  ? "instant"
+                  : "smooth",
+              })
+            }
+          >
+            Back to top <HiArrowUp />
+          </button>
         </div>
       </div>
     </footer>
   );
 }
-
-export default Footer;

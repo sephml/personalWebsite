@@ -1,165 +1,125 @@
-import React from "react";
-import myImg from "../../Assets/sep.png";
-import Tilt from "react-parallax-tilt";
+import React, { lazy, Suspense } from "react";
+import { Link } from "react-router-dom";
+import { m } from "motion/react";
 import { AiFillGithub } from "react-icons/ai";
 import { FaLinkedinIn } from "react-icons/fa";
+import { HiArrowUpRight } from "react-icons/hi2";
+import myImg from "../../Assets/sep.png";
+import { Reveal, TiltSurface } from "./MotionPrimitives";
+const Github = lazy(() => import("../About/Github"));
 
-function Home2() {
+export default function Home2({ still }) {
   return (
-    <div
-      style={{
-        borderTop: "1px solid #252525",
-        position: "relative",
-        zIndex: 10,
-      }}
+    <section
+      id="home-about"
+      className="home-about home-shell"
+      aria-labelledby="home-about-title"
     >
-      <div className="container-custom" style={{ padding: "80px 16px" }}>
-
-        <div
-          style={{
-            display: "grid",
-            gap: "60px",
-            alignItems: "center",
-          }}
-          className="lg:grid-cols-[1fr_300px]"
-        >
-          {/* Text */}
-          <div className="animate-fade-in" style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
-            <div className="section-label">About me</div>
-
-            <h2
-              style={{
-                fontSize: "clamp(2rem, 4vw, 3rem)",
-                fontWeight: 800,
-                letterSpacing: "-0.02em",
-                color: "#f0f0f0",
-                margin: 0,
-                lineHeight: 1.1,
-              }}
+      <Reveal className="home-about-heading">
+        <div className="home-eyebrow">
+          <span className="home-index">02</span> ABOUT ME{" "}
+          <span className="home-hairline" />
+        </div>
+        <h2 id="home-about-title">
+          Let me <span>introduce</span>
+          <br />
+          myself<span className="home-heading-period">.</span>
+        </h2>
+      </Reveal>
+      <div className="home-about-layout">
+        <Reveal className="home-portrait-column">
+          <TiltSurface still={still} className="home-portrait">
+            <div className="home-portrait-top">
+              <span>THE HUMAN BEHIND THE CODE</span>
+              <span aria-hidden="true">↗</span>
+            </div>
+            <div className="home-portrait-image">
+              <img
+                src={myImg}
+                alt="Illustrated portrait of Sep Aminian"
+                width="697"
+                height="570"
+                loading="lazy"
+              />
+              <span className="home-portrait-sticker" aria-hidden="true">
+                &lt;/&gt;
+              </span>
+            </div>
+            <div className="home-portrait-bottom">
+              <strong>Sep Aminian</strong>
+              <span>London, UK</span>
+            </div>
+          </TiltSurface>
+          <div className="home-socials">
+            <m.a
+              href="https://github.com/sephml"
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ y: -3 }}
             >
-              Let me <span className="gradient-text">introduce</span> myself
-            </h2>
-
-            <div style={{ display: "flex", flexDirection: "column", gap: "16px", color: "#888888", fontSize: "1.05rem", lineHeight: 1.75 }}>
-              <p style={{ margin: 0 }}>
-                I'm passionate about building intelligent systems that solve real-world problems.
-                With expertise in{" "}
-                <span style={{ color: "#f0f0f0", fontWeight: 500 }}>Large Language Models</span>
-                {" "}and deep learning, I transform cutting-edge AI research into production-ready solutions.
-              </p>
-              <p style={{ margin: 0 }}>
-                Fluent in{" "}
-                <span style={{ color: "#f0f0f0", fontWeight: 500 }}>Python, C++, and JavaScript</span>
-                , with a strong foundation in modern ML/AI frameworks - PyTorch, TensorFlow, and the broader HuggingFace ecosystem.
-              </p>
-              <p style={{ margin: 0 }}>
-                Beyond coding, I enjoy{" "}
-                <span style={{ color: "#f0f0f0", fontWeight: 500 }}>exploring startup ideas</span>
-                , travelling, and gaming to stay creative.
-              </p>
-            </div>
-
-            {/* Social links */}
-            <div style={{ display: "flex", gap: "12px", paddingTop: "8px" }}>
-              <a
-                href="https://github.com/sephml"
-                target="_blank"
-                rel="noreferrer"
-                style={{
-                  width: "44px",
-                  height: "44px",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  borderRadius: "10px",
-                  border: "1px solid #252525",
-                  background: "#0f0f0f",
-                  color: "#888888",
-                  fontSize: "1.25rem",
-                  transition: "all 0.2s ease",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.color = "#f0f0f0";
-                  e.currentTarget.style.borderColor = "#333333";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.color = "#888888";
-                  e.currentTarget.style.borderColor = "#252525";
-                }}
-              >
-                <AiFillGithub />
-              </a>
-              <a
-                href="https://www.linkedin.com/in/amirsepehr-aminian/"
-                target="_blank"
-                rel="noreferrer"
-                style={{
-                  width: "44px",
-                  height: "44px",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  borderRadius: "10px",
-                  border: "1px solid #252525",
-                  background: "#0f0f0f",
-                  color: "#888888",
-                  fontSize: "1.15rem",
-                  transition: "all 0.2s ease",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.color = "#10b981";
-                  e.currentTarget.style.borderColor = "rgba(16,185,129,0.3)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.color = "#888888";
-                  e.currentTarget.style.borderColor = "#252525";
-                }}
-              >
-                <FaLinkedinIn />
-              </a>
-            </div>
+              <AiFillGithub /> GitHub <HiArrowUpRight />
+            </m.a>
+            <m.a
+              href="https://www.linkedin.com/in/amirsepehr-aminian/"
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ y: -3 }}
+            >
+              <FaLinkedinIn /> LinkedIn <HiArrowUpRight />
+            </m.a>
           </div>
-
-          {/* Avatar */}
-          <div
-            className="animate-float"
-            style={{ display: "flex", justifyContent: "center" }}
-          >
-            <Tilt tiltMaxAngleX={8} tiltMaxAngleY={8}>
-              <div
-                style={{
-                  width: "260px",
-                  height: "260px",
-                  borderRadius: "20px",
-                  border: "1px solid #252525",
-                  background: "#0f0f0f",
-                  overflow: "hidden",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  padding: "24px",
-                  transition: "border-color 0.2s",
-                }}
-                onMouseEnter={(e) => { e.currentTarget.style.borderColor = "rgba(16,185,129,0.3)"; }}
-                onMouseLeave={(e) => { e.currentTarget.style.borderColor = "#252525"; }}
-              >
-                <img
-                  src={myImg}
-                  alt="avatar"
-                  style={{
-                    width: "210px",
-                    height: "210px",
-                    objectFit: "cover",
-                    clipPath: "circle(48% at 50% 50%)",
-                  }}
-                />
-              </div>
-            </Tilt>
-          </div>
+        </Reveal>
+        <div className="home-bio">
+          <Reveal className="home-bio-card" delay={0.08}>
+            <span className="home-bio-number">01 / THE WORK</span>
+            <p>
+              I'm passionate about building intelligent systems that solve
+              real-world problems. With expertise in{" "}
+              <strong>Large Language Models</strong> and deep learning, I
+              transform cutting-edge AI research into production-ready
+              solutions.
+            </p>
+            <div className="home-bio-tags">
+              <span>Large Language Models</span>
+              <span>Deep Learning</span>
+            </div>
+          </Reveal>
+          <Reveal className="home-bio-card" delay={0.12}>
+            <span className="home-bio-number">02 / THE TOOLKIT</span>
+            <p>
+              Fluent in <strong>Python, C++, and JavaScript</strong>, with a
+              strong foundation in modern ML/AI frameworks - PyTorch,
+              TensorFlow, and the broader HuggingFace ecosystem.
+            </p>
+            <div className="home-bio-tags">
+              <span>Python</span>
+              <span>C++</span>
+              <span>JavaScript</span>
+            </div>
+          </Reveal>
+          <Reveal className="home-bio-card home-bio-personal" delay={0.16}>
+            <span className="home-bio-number">03 / OFFLINE</span>
+            <p>
+              Beyond coding, I enjoy <strong>exploring startup ideas</strong>,
+              travelling, and gaming to stay creative.
+            </p>
+            <span className="home-personal-symbol" aria-hidden="true">
+              ✳
+            </span>
+          </Reveal>
         </div>
       </div>
-    </div>
+      <section className="home-github-section" aria-label="GitHub contribution activity">
+        <Suspense fallback={<div className="github-panel portfolio-panel" role="status">Loading GitHub activity…</div>}>
+          <Github />
+        </Suspense>
+      </section>
+      <Reveal className="home-next">
+        <span>EXPLORE THE WORK</span>
+        <Link to="/project">
+          View Work <HiArrowUpRight />
+        </Link>
+      </Reveal>
+    </section>
   );
 }
-
-export default Home2;

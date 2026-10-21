@@ -9,11 +9,34 @@ body {
   position: relative;
 }
 
-#no-scroll { overflow: hidden; }
-#scroll { overflow-y: auto; }
+.route-loading {
+  display: grid;
+  place-items: center;
+  min-height: 80vh;
+  padding: 100px 24px;
+  background: #0b0e11;
+  color: #d4fa8c;
+  font:
+    12px "JetBrains Mono",
+    monospace;
+}
+
+#no-scroll {
+  overflow: hidden;
+}
+#scroll {
+  overflow-y: auto;
+}
 
 @keyframes wave {
-  0%, 100% { transform: rotate(0deg); }
-  25% { transform: rotate(20deg); }
-  75% { transform: rotate(-15deg); }
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(20deg);
+  }
+  75% {
+    transform: rotate(-15deg);
+  }
 }

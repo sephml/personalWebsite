@@ -1,111 +1,136 @@
 import React, { useState, useRef, useEffect } from "react";
-import Particle from "../Particle";
-import { AiOutlineDownload } from "react-icons/ai";
-import { Document, Page, pdfjs } from 'react-pdf';
+import { Document, Page, pdfjs } from "react-pdf";
+import {
+  HiArrowDownTray,
+  HiArrowUpRight,
+  HiOutlineDocumentText,
+} from "react-icons/hi2";
+import PageShell, { PageHeading, PageNext } from "../Layout/PageShell";
+import { Reveal } from "../Home/MotionPrimitives";
+import pdfWorker from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 
-// Set up PDF.js worker - use CDN for better compatibility with AWS Amplify
-pdfjs.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
+pdfjs.GlobalWorkerOptions.workerSrc = pdfWorker;
 
-function ResumeNew() {
-  const [numPages, setNumPages] = useState(null);
+export default function ResumeNew() {
+  const [numPages, setNumPages] = useState(0);
   const [pageWidth, setPageWidth] = useState(600);
   const containerRef = useRef(null);
-  
-  // Reference PDF from public folder - works for both dev and production deployment
   const pdf = `${import.meta.env.BASE_URL}Sep_Aminian_CV.pdf`;
-
-  function onDocumentLoadSuccess({ numPages }) {
-    setNumPages(numPages);
-  }
-
-  // Responsive PDF width
   useEffect(() => {
-    function handleResize() {
-      if (containerRef.current) {
-        const width = containerRef.current.offsetWidth;
-        setPageWidth(width > 600 ? 600 : width - 16);
-      }
-    }
-    handleResize();
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
+    const container = containerRef.current;
+    if (!container) return;
+    const resize = () =>
+      setPageWidth(Math.max(180, Math.min(760, container.clientWidth - 32)));
+    resize();
+    const observer = new ResizeObserver(resize);
+    observer.observe(container);
+    return () => observer.disconnect();
   }, []);
-
+  const download = (
+    <a
+      className="home-button home-button-primary"
+      href={pdf}
+      download="Sep_Aminian_CV.pdf"
+    >
+      <HiArrowDownTray /> Download CV
+    </a>
+  );
   return (
-    <div style={{ position: "relative", minHeight: "100vh" }}>
-      <Particle />
-
-      <div className="container-custom" style={{ position: "relative", zIndex: 10, paddingTop: "100px", paddingBottom: "80px" }}>
-        <div style={{ textAlign: "center", marginBottom: "48px" }} className="animate-fade-in">
-          <div className="section-label" style={{ marginBottom: "12px" }}>CV</div>
-          <h1
-            style={{
-              fontSize: "clamp(2.5rem, 6vw, 4rem)",
-              fontWeight: 900,
-              letterSpacing: "-0.02em",
-              color: "#f0f0f0",
-              margin: "0 0 28px",
-              lineHeight: 1.05,
-            }}
-          >
-            My <span className="gradient-text">Resume</span>
-          </h1>
-
-          <a
-            href={pdf}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-primary"
-            style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}
-          >
-            <AiOutlineDownload style={{ fontSize: "1.1rem" }} />
-            Download CV
-          </a>
-        </div>
-
-        <div ref={containerRef} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "20px" }}>
-          <Document
-            file={pdf}
-            onLoadSuccess={onDocumentLoadSuccess}
-            style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "20px" }}
-          >
-            {Array.from(new Array(numPages), (el, index) => (
-              <div
-                key={`page_${index + 1}`}
-                style={{
-                  background: "#0f0f0f",
-                  border: "1px solid #252525",
-                  borderRadius: "12px",
-                  padding: "16px",
-                  overflow: "hidden",
-                }}
-              >
-                <Page
-                  pageNumber={index + 1}
-                  width={pageWidth}
-                  renderAnnotationLayer={false}
-                  renderTextLayer={false}
-                />
+    <PageShell className="resume-page">
+      <PageHeading
+        index="05"
+        label="THE FULL PICTURE"
+        title="My"
+        accent="resume"
+        action={download}
+      >
+        <p>
+          Machine Learning Engineer. Production AI, applied NLP, and end-to-end
+          software delivery.
+        </p>
+      </PageHeading>
+      <div className="resume-layout">
+        <aside className="resume-sidebar">
+          <Reveal className="resume-summary portfolio-panel">
+            <HiOutlineDocumentText className="resume-document-icon" />
+            <span className="portfolio-kicker">SEP AMINIAN</span>
+            <h2>
+              From problem
+              <br />
+              to <em>production.</em>
+            </h2>
+            <p>
+              4+ years designing, training and shipping models and LLM systems.
+            </p>
+            <dl>
+              <div>
+                <dt>£2.8m</dt>
+                <dd>annual NLP automation savings</dd>
               </div>
-            ))}
-          </Document>
-        </div>
-
-        <div style={{ textAlign: "center", marginTop: "48px" }}>
-          <a
-            href={pdf}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-primary"
-            style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}
-          >
-            <AiOutlineDownload style={{ fontSize: "1.1rem" }} />
-            Download CV
-          </a>
+              <div>
+                <dt>80%</dt>
+                <dd>less manual document review</dd>
+              </div>
+              <div>
+                <dt>MSc AI</dt>
+                <dd>Queen Mary · Distinction</dd>
+              </div>
+            </dl>
+            <a
+              className="portfolio-text-link"
+              href={pdf}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open PDF directly <HiArrowUpRight />
+            </a>
+          </Reveal>
+        </aside>
+        <div className="resume-viewer">
+          <div className="resume-viewer-toolbar">
+            <span>Sep_Aminian_CV.pdf</span>
+            <span>{numPages ? `${numPages} pages` : "PDF DOCUMENT"}</span>
+          </div>
+          <div className="resume-pages" ref={containerRef}>
+            <Document
+              file={pdf}
+              onLoadSuccess={({ numPages: count }) => setNumPages(count)}
+              loading={
+                <div className="resume-message" role="status">
+                  Loading CV…
+                </div>
+              }
+              error={
+                <div className="resume-message" role="alert">
+                  The preview couldn't load.{" "}
+                  <a href={pdf} target="_blank" rel="noopener noreferrer">
+                    Open the PDF directly ↗
+                  </a>
+                </div>
+              }
+            >
+              {Array.from({ length: numPages }, (_, index) => (
+                <div className="resume-paper" key={index}>
+                  <Page
+                    pageNumber={index + 1}
+                    width={pageWidth}
+                    renderAnnotationLayer={false}
+                    renderTextLayer={false}
+                    loading={
+                      <div className="resume-message">
+                        Loading page {index + 1}…
+                      </div>
+                    }
+                  />
+                </div>
+              ))}
+            </Document>
+          </div>
         </div>
       </div>
-    </div>
+      <PageNext to="/project" label="SEE THE SYSTEMS BEHIND THE CV">
+        Selected work
+      </PageNext>
+    </PageShell>
   );
 }
-
-export default ResumeNew;

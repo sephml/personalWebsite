@@ -1,166 +1,285 @@
-import React from "react";
-import Particle from "../Particle";
+import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import {
+  AnimatePresence,
+  m,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+} from "motion/react";
+import {
+  HiArrowDown,
+  HiArrowRight,
+  HiArrowUpRight,
+  HiOutlinePause,
+  HiOutlinePlay,
+} from "react-icons/hi2";
 import Home2 from "./Home2";
-import Type from "./Type";
+import CodeWorkspace from "./CodeWorkspace";
+import { Reveal } from "./MotionPrimitives";
+import "./Home.css";
 
-const CODE_LINES = [
-  { tokens: [{ t: "comment", v: "# inference.py" }] },
-  { tokens: [] },
-  { tokens: [{ t: "kw", v: "from" }, { t: "plain", v: " transformers " }, { t: "kw", v: "import" }, { t: "plain", v: " AutoModelForCausalLM, AutoTokenizer" }] },
-  { tokens: [{ t: "kw", v: "import" }, { t: "plain", v: " torch" }] },
-  { tokens: [] },
-  { tokens: [{ t: "fn", v: "model" }, { t: "plain", v: " = AutoModelForCausalLM." }, { t: "fn", v: "from_pretrained" }, { t: "plain", v: "(" }] },
-  { tokens: [{ t: "plain", v: "    " }, { t: "str", v: '"meta-llama/Llama-3-8B"' }, { t: "plain", v: "," }] },
-  { tokens: [{ t: "plain", v: "    torch_dtype=torch." }, { t: "fn", v: "bfloat16" }, { t: "plain", v: "," }] },
-  { tokens: [{ t: "plain", v: "    device_map=" }, { t: "str", v: '"auto"' }] },
-  { tokens: [{ t: "plain", v: ")" }] },
-  { tokens: [] },
-  { tokens: [{ t: "fn", v: "outputs" }, { t: "plain", v: " = model." }, { t: "fn", v: "generate" }, { t: "plain", v: "(" }] },
-  { tokens: [{ t: "plain", v: "    **inputs, max_new_tokens=" }, { t: "num", v: "512" }, { t: "plain", v: ", do_sample=" }, { t: "kw", v: "True" }] },
-  { tokens: [{ t: "plain", v: ")" }] },
+const ROLES = [
+  "Machine Learning Engineer",
+  "LLM Specialist",
+  "AI Solutions Architect",
+  "Deep Learning Practitioner",
 ];
-
-const TOKEN_COLORS = {
-  comment: "#888888",
-  kw: "#c792ea",
-  str: "#c3e88d",
-  fn: "#82aaff",
-  num: "#f78c6c",
-  plain: "#d4d4d4",
+const STACK = [
+  "Python",
+  "C++",
+  "JavaScript",
+  "PyTorch",
+  "TensorFlow",
+  "HuggingFace",
+  "FastAPI",
+  "Azure",
+];
+const intro = {
+  hidden: { opacity: 0, y: 18 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
+  },
+};
+const nameIntro = {
+  hidden: { y: "105%" },
+  visible: { y: "0%", transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1] } },
 };
 
-function CodeBlock() {
+function AnimatedRole({ still }) {
+  const [index, setIndex] = useState(0);
+  useEffect(() => {
+    if (still) return;
+    const timer = setInterval(
+      () => setIndex((value) => (value + 1) % ROLES.length),
+      3600,
+    );
+    return () => clearInterval(timer);
+  }, [still]);
   return (
-    <div
-      style={{
-        background: "#0a0a0a",
-        border: "1px solid #252525",
-        borderRadius: "14px",
-        overflow: "hidden",
-        fontFamily: "'JetBrains Mono', monospace",
-        fontSize: "0.8rem",
-        lineHeight: 1.7,
-      }}
-    >
-      {/* Title bar */}
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          gap: "8px",
-          padding: "12px 16px",
-          borderBottom: "1px solid #1c1c1c",
-          background: "#111111",
-        }}
-      >
-        {["#ff5f57", "#febc2e", "#28c840"].map((c) => (
-          <div key={c} style={{ width: "10px", height: "10px", borderRadius: "50%", background: c }} />
-        ))}
-        <span style={{ marginLeft: "8px", color: "#555555", fontSize: "0.72rem" }}>inference.py</span>
-      </div>
-
-      {/* Code */}
-      <div style={{ padding: "16px 20px", overflowX: "auto" }}>
-        {CODE_LINES.map((line, i) => (
-          <div key={i} style={{ display: "flex", gap: "16px", minHeight: "1.4rem" }}>
-            <span style={{ color: "#333333", userSelect: "none", minWidth: "16px", textAlign: "right", fontSize: "0.72rem" }}>
-              {i + 1}
-            </span>
-            <span>
-              {line.tokens.map((tok, j) => (
-                <span key={j} style={{ color: TOKEN_COLORS[tok.t] }}>{tok.v}</span>
-              ))}
-            </span>
-          </div>
-        ))}
-      </div>
+    <div className="home-role" role="group" aria-label={ROLES.join(", ")}>
+      <span className="home-role-mark" aria-hidden="true">
+        &gt;_
+      </span>
+      <AnimatePresence mode="wait" initial={false}>
+        <m.span
+          key={index}
+          aria-hidden="true"
+          initial={{ y: 12, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          exit={{ y: -12, opacity: 0 }}
+          transition={{ duration: 0.25 }}
+        >
+          {ROLES[index]}
+        </m.span>
+      </AnimatePresence>
     </div>
   );
 }
 
-function Home() {
+function HomeContent({ ready }) {
+  const reducedMotion = useReducedMotion();
+  const [paused, setPaused] = useState(false);
+  const still = reducedMotion || paused;
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
   return (
-    <section style={{ position: "relative" }}>
-      <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column", justifyContent: "center", position: "relative", overflow: "hidden" }}>
-        <Particle />
-
-        <div className="container-custom" style={{ position: "relative", zIndex: 10, paddingTop: "100px", paddingBottom: "60px" }}>
-          <div
-            style={{ display: "grid", gap: "48px", alignItems: "center" }}
-            className="lg:grid-cols-[1fr_460px]"
-          >
-            {/* Left */}
-            <div className="animate-fade-in" style={{ display: "flex", flexDirection: "column", gap: "28px" }}>
-              <div className="section-label">ML Engineer · AI · LLMs</div>
-
+    <main className={`home-page${still ? " home-still" : ""}`}>
+      <m.div
+        className="home-progress"
+        style={{ scaleX: progress }}
+        aria-hidden="true"
+      />
+      <section className="home-hero" aria-labelledby="home-title">
+        <div className="home-hero-grid" aria-hidden="true" />
+        <div className="home-aura home-aura-one" aria-hidden="true" />
+        <div className="home-aura home-aura-two" aria-hidden="true" />
+        <div className="home-shell">
+          <div className="home-hero-meta">
+            <span>
+              <i /> ML Engineer <span className="home-meta-divider">/</span> AI{" "}
+              <span className="home-meta-divider">/</span> LLMs
+            </span>
+            <button
+              className="home-motion-toggle"
+              onClick={() => setPaused((value) => !value)}
+              aria-pressed={paused}
+              aria-label={
+                reducedMotion
+                  ? "Animations reduced by your system preference"
+                  : paused
+                    ? "Resume ambient animations"
+                    : "Pause ambient animations"
+              }
+              disabled={reducedMotion}
+            >
+              {still ? <HiOutlinePlay /> : <HiOutlinePause />}{" "}
+              {still ? "Motion off" : "Motion on"}
+            </button>
+          </div>
+          <div className="home-hero-layout">
+            <m.div
+              className="home-hero-copy"
+              initial="hidden"
+              animate={ready ? "visible" : "hidden"}
+              variants={{ visible: { transition: { staggerChildren: 0.12 } } }}
+            >
+              <m.div className="home-eyebrow" variants={intro}>
+                <span className="home-index">01</span> INTRODUCTION{" "}
+                <span className="home-hairline" />
+              </m.div>
               <h1
-                style={{
-                  fontSize: "clamp(3rem, 10vw, 8rem)",
-                  fontWeight: 900,
-                  lineHeight: 0.95,
-                  letterSpacing: "-0.02em",
-                  color: "#f0f0f0",
-                  margin: 0,
-                }}
+                id="home-title"
+                className="home-name"
+                aria-label="Sep Aminian"
               >
-                Sep<br />
-                <span className="gradient-text">Aminian</span>
+                <span className="home-name-clip">
+                  <m.span variants={nameIntro}>
+                    Sep
+                    <span className="home-name-star" aria-hidden="true">
+                      ✳
+                    </span>
+                  </m.span>
+                </span>
+                <span className="home-name-clip">
+                  <m.span className="home-name-accent" variants={nameIntro}>
+                    Aminian<span className="home-name-dot">.</span>
+                  </m.span>
+                </span>
               </h1>
-
-              <div style={{ height: "28px", display: "flex", alignItems: "center" }}>
-                <Type />
+              <m.div variants={intro}>
+                <AnimatedRole still={still} />
+              </m.div>
+              <m.p className="home-intro" variants={intro}>
+                Building production-ready AI systems and Large Language Model
+                solutions. Currently at{" "}
+                <strong>Carpmaels &amp; Ransford</strong>, London.
+              </m.p>
+              <m.div className="home-actions" variants={intro}>
+                <m.a
+                  className="home-button home-button-primary"
+                  href="https://www.linkedin.com/in/amirsepehr-aminian/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileHover={{ y: -3 }}
+                  whileTap={{ scale: 0.97 }}
+                >
+                  Get In Touch <HiArrowUpRight />
+                </m.a>
+                <Link
+                  className="home-button home-button-secondary"
+                  to="/project"
+                >
+                  View Work <HiArrowRight />
+                </Link>
+              </m.div>
+            </m.div>
+            <m.div
+              className="home-workspace-scene"
+              initial={{ opacity: 0, y: 35 }}
+              animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 35 }}
+              transition={{
+                duration: 0.8,
+                delay: 0.35,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+            >
+              <div className="home-orbit" aria-hidden="true">
+                <m.div
+                  className="home-orbit-ring"
+                  animate={{ rotate: still ? 0 : 360 }}
+                  transition={
+                    still
+                      ? { duration: 0 }
+                      : { duration: 75, repeat: Infinity, ease: "linear" }
+                  }
+                >
+                  <span />
+                  <span />
+                </m.div>
+                <div className="home-orbit-inner" />
+                <span className="home-orbit-cross home-orbit-cross-one">+</span>
+                <span className="home-orbit-cross home-orbit-cross-two">+</span>
               </div>
-
-              <p style={{ fontSize: "1.05rem", color: "#888888", maxWidth: "460px", lineHeight: 1.75, margin: 0 }}>
-                Building production-ready AI systems and Large Language Model solutions.
-                Currently at{" "}
-                <span style={{ color: "#f0f0f0", fontWeight: 500 }}>Carpmaels & Ransford</span>
-                {" "}- London.
-              </p>
-
-              <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", paddingTop: "8px" }}>
-                <a href="https://www.linkedin.com/in/amirsepehr-aminian/" target="_blank" rel="noopener noreferrer" className="btn-primary">
-                  Get In Touch
-                </a>
-                <a href="/project" className="btn-secondary">View Work →</a>
+              <div className="home-workspace-label">
+                <span>THE WORKSPACE</span>
+                <span>〈 / 〉</span>
               </div>
-
-              {/* Stat strip */}
-              <div style={{ display: "flex", gap: "24px", paddingTop: "4px", flexWrap: "wrap" }}>
-                {[
-                  { value: "3+", label: "yrs ML/AI" },
-                  { value: "MSc", label: "AI · Distinction" },
-                  { value: "£2.8m", label: "cost savings delivered" },
-                ].map(({ value, label }) => (
-                  <div key={label}>
-                    <div style={{ fontSize: "1.3rem", fontWeight: 800, color: "#10b981", lineHeight: 1 }}>{value}</div>
-                    <div style={{ fontSize: "0.72rem", color: "#555555", marginTop: "4px", fontFamily: "'JetBrains Mono', monospace" }}>{label}</div>
-                  </div>
-                ))}
+              <CodeWorkspace still={still} />
+              <div className="home-workspace-caption">
+                <span className="home-caption-line" /> From interface to
+                inference.
               </div>
+            </m.div>
+          </div>
+          <div className="home-hero-bottom">
+            <div className="home-location">
+              <span className="home-location-dot" /> BASED IN LONDON, UK
             </div>
-
-            {/* Right: code block */}
-            <div className="animate-slide-up hidden lg:block">
-              <CodeBlock />
-            </div>
+            <a href="#home-about" className="home-scroll-link">
+              A little more about me{" "}
+              <m.span
+                animate={still ? { y: 0 } : { y: [0, 4, 0] }}
+                transition={{ duration: 1.8, repeat: Infinity }}
+              >
+                <HiArrowDown />
+              </m.span>
+            </a>
           </div>
         </div>
-
-        {/* Scroll indicator */}
-        <div
-          style={{ position: "absolute", bottom: "32px", left: "50%", transform: "translateX(-50%)", zIndex: 10 }}
-          className="animate-bounce"
-        >
-          <div style={{ width: "22px", height: "38px", border: "2px solid #333333", borderRadius: "12px", display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "4px" }}>
-            <div style={{ width: "4px", height: "8px", background: "#10b981", borderRadius: "2px" }} />
-          </div>
+      </section>
+      <section
+        className="home-impact home-shell"
+        aria-label="Experience and impact"
+      >
+        {[
+          { value: "4+", label: "yrs ML/AI", detail: "01 / EXPERIENCE" },
+          {
+            value: "MSc",
+            label: "AI · Distinction",
+            detail: "02 / FOUNDATION",
+          },
+          {
+            value: "£2.8m",
+            label: "cost savings delivered",
+            detail: "03 / IMPACT",
+          },
+        ].map(({ value, label, detail }, index) => (
+          <Reveal key={label} delay={index * 0.09} className="home-stat">
+            <span className="home-stat-index">{detail}</span>
+            <div className="home-stat-value">
+              {value}
+              <span aria-hidden="true">↗</span>
+            </div>
+            <span className="home-stat-label">{label}</span>
+          </Reveal>
+        ))}
+      </section>
+      <div
+        className="home-stack-ribbon"
+        role="img"
+        aria-label={`Working with ${STACK.join(", ")}`}
+      >
+        <div className="home-stack-track" aria-hidden="true">
+          {[0, 1].map((copy) => (
+            <div className="home-stack-group" key={copy}>
+              {STACK.map((tech) => (
+                <span key={tech}>
+                  <span className="home-stack-star">✳</span>
+                  {tech}
+                </span>
+              ))}
+            </div>
+          ))}
         </div>
       </div>
-
-      <Home2 />
-    </section>
+      <Home2 still={still} />
+    </main>
   );
 }
 
-export default Home;
+export default function Home({ ready = true }) {
+  return <HomeContent ready={ready} />;
+}

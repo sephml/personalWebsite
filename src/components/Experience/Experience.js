@@ -1,190 +1,131 @@
-import React from "react";
-import Particle from "../Particle";
-import { VerticalTimeline, VerticalTimelineElement } from "react-vertical-timeline-component";
-import "react-vertical-timeline-component/style.min.css";
-import { MdWork, MdSchool, MdCheckCircle } from "react-icons/md";
+import React, { useState } from "react";
+import { AnimatePresence, m } from "motion/react";
+import {
+  HiOutlineBriefcase,
+  HiOutlineAcademicCap,
+  HiArrowUpRight,
+} from "react-icons/hi2";
+import { Link } from "react-router-dom";
+import PageShell, { PageHeading, PageNext } from "../Layout/PageShell";
+import { Reveal } from "../Home/MotionPrimitives";
+import { experiences } from "../../data/experience";
 
-const experiences = [
-  {
-    title: "ML Engineer and Python Developer",
-    company: "Carpmaels & Ransford",
-    location: "London, UK",
-    date: "2026 – Present",
-    type: "work",
-    description: [
-      "Architecting and delivering production AI systems for intelligent document processing, leveraging Azure OpenAI, Azure AI Search, and Document Intelligence",
-      "Designing RAG pipelines with hybrid BM25 + vector search over legal documents, integrated with Cosmos DB and Azure Blob Storage",
-      "Building and maintaining microservices with FastAPI on Azure Container Apps, with full CI/CD pipelines via Azure DevOps",
-      "Creating agentic workflows for prosecution of IP cases, developing a set of MCP and harness engineering capabilities to automate legal research and drafting",
-    ],
-  },
-  {
-    title: "Software Consultant – Assistant Manager",
-    company: "S&W",
-    location: "London, UK",
-    date: "2024 – 2026",
-    type: "work",
-    description: [
-      "Developed and deployed production-ready AI solutions for report generation using Large Language Models",
-      "Implemented microservices architecture for AI applications with Flask and FastAPI",
-      "Achieved an estimated cost reduction of £2.8m/year by improving productivity and efficiency",
-      "Collaborated with cross-functional teams to integrate AI features into existing PoC",
-    ],
-  },
-  {
-    title: "Machine Learning Engineer",
-    company: "Definely",
-    location: "London, UK",
-    date: "2022 – 2023",
-    type: "work",
-    description: [
-      "Developed and deployed production-ready ML models for detecting defined terms and references in commercial contracts using transformers",
-      "Achieved 90% accuracy on defined-term and reference detection in commercial contracts",
-      "Built a pipeline for feature extraction, training, and deployment of ML models",
-    ],
-  },
-  {
-    title: "MSc in Artificial Intelligence",
-    company: "Queen Mary University of London",
-    location: "London, UK",
-    date: "2022 – 2023",
-    type: "education",
-    description: [
-      "Graduated with Distinction",
-      "Specialised in Deep Learning and Natural Language Processing",
-      "Coursework: Advanced ML, Computer Vision, Neural Networks, AI for Games, NLP, Information Retrieval",
-    ],
-  },
-];
-
-function Experience() {
+export default function Experience() {
+  const [filter, setFilter] = useState("All chapters");
+  const visible = experiences.filter(
+    (entry) =>
+      filter === "All chapters" ||
+      entry.type === (filter === "Work" ? "work" : "education"),
+  );
   return (
-    <div style={{ position: "relative", minHeight: "100vh" }}>
-      <Particle />
-
-      <div className="container-custom" style={{ position: "relative", zIndex: 10, paddingTop: "100px", paddingBottom: "80px" }}>
-        {/* Header */}
-        <div style={{ marginBottom: "60px" }} className="animate-fade-in">
-          <div className="section-label" style={{ marginBottom: "12px" }}>Career</div>
-          <h1
-            style={{
-              fontSize: "clamp(2.5rem, 6vw, 4rem)",
-              fontWeight: 900,
-              letterSpacing: "-0.02em",
-              color: "#f0f0f0",
-              margin: "0 0 12px",
-              lineHeight: 1.05,
-            }}
+    <PageShell className="experience-page">
+      <PageHeading
+        index="03"
+        label="THE JOURNEY"
+        title="Built through"
+        accent="experience"
+        action={
+          <Link className="portfolio-text-link" to="/resume">
+            View CV <HiArrowUpRight />
+          </Link>
+        }
+      >
+        <p>
+          Education and professional experience in AI and Machine Learning. From
+          research foundations to systems running in production.
+        </p>
+      </PageHeading>
+      <div className="career-layout">
+        <aside className="career-index">
+          <span className="portfolio-kicker">CHAPTERS</span>
+          <div
+            className="portfolio-filters career-filters"
+            role="group"
+            aria-label="Filter experience"
           >
-            My Professional <span className="gradient-text">Journey</span>
-          </h1>
-          <p style={{ color: "#888888", fontSize: "1rem", maxWidth: "540px", margin: 0, lineHeight: 1.7 }}>
-            Education and professional experience in AI and Machine Learning
-          </p>
-        </div>
-
-        <VerticalTimeline lineColor="#252525">
-          {experiences.map((exp, index) => (
-            <VerticalTimelineElement
-              key={index}
-              className="vertical-timeline-element--work"
-              contentStyle={{
-                background: "#0f0f0f",
-                border: "1px solid #252525",
-                borderRadius: "12px",
-                boxShadow: "none",
-                padding: "24px 28px",
-              }}
-              contentArrowStyle={{ borderRight: "7px solid #252525" }}
-              date={exp.date}
-              dateClassName="timeline-date"
-              iconStyle={{
-                background: exp.type === "work" ? "#0f0f0f" : "#0f0f0f",
-                border: `2px solid ${exp.type === "work" ? "#10b981" : "#888888"}`,
-                boxShadow: exp.type === "work"
-                  ? "0 0 0 3px rgba(16,185,129,0.1)"
-                  : "0 0 0 3px rgba(136,136,136,0.1)",
-                color: exp.type === "work" ? "#10b981" : "#888888",
-              }}
-              icon={exp.type === "work" ? <MdWork /> : <MdSchool />}
-            >
-              <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-                <h3
-                  style={{
-                    fontSize: "1.15rem",
-                    fontWeight: 700,
-                    color: "#f0f0f0",
-                    margin: 0,
-                    lineHeight: 1.3,
-                  }}
-                >
-                  {exp.title}
-                </h3>
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "8px",
-                    flexWrap: "wrap",
-                  }}
-                >
-                  <span
-                    style={{
-                      fontSize: "0.85rem",
-                      fontWeight: 600,
-                      color: exp.type === "work" ? "#10b981" : "#888888",
-                    }}
-                  >
-                    {exp.company}
-                  </span>
-                  <span style={{ color: "#333333", fontSize: "0.8rem" }}>·</span>
-                  <span
-                    style={{
-                      fontSize: "0.8rem",
-                      color: "#555555",
-                      fontFamily: "'JetBrains Mono', monospace",
-                    }}
-                  >
-                    {exp.location}
-                  </span>
-                </div>
-
-                {exp.description.length > 0 && (
-                  <ul style={{ margin: "8px 0 0", padding: 0, display: "flex", flexDirection: "column", gap: "8px" }}>
-                    {exp.description.map((item, idx) => (
-                      <li
-                        key={idx}
-                        style={{
-                          display: "flex",
-                          alignItems: "flex-start",
-                          gap: "10px",
-                          listStyle: "none",
-                          color: "#888888",
-                          fontSize: "0.9rem",
-                          lineHeight: 1.65,
-                        }}
-                      >
-                        <MdCheckCircle
-                          style={{
-                            color: "#10b981",
-                            fontSize: "1rem",
-                            flexShrink: 0,
-                            marginTop: "3px",
-                            opacity: 0.7,
-                          }}
-                        />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            </VerticalTimelineElement>
-          ))}
-        </VerticalTimeline>
+            {["All chapters", "Work", "Education"].map((value) => (
+              <button
+                type="button"
+                key={value}
+                aria-pressed={filter === value}
+                onClick={() => setFilter(value)}
+              >
+                {value}
+                <span>
+                  {value === "All chapters"
+                    ? "06"
+                    : value === "Work"
+                      ? "04"
+                      : "02"}
+                </span>
+              </button>
+            ))}
+          </div>
+          <div className="career-sidebar-note">
+            <span>2022 → NOW</span>
+            <p>
+              Research.
+              <br />
+              Build.
+              <br />
+              <em>Ship.</em>
+            </p>
+          </div>
+        </aside>
+        <AnimatePresence mode="wait" initial={false}>
+          <m.ol
+            className="career-timeline"
+            key={filter}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+          >
+            {visible.map((entry) => (
+              <li key={entry.id} className={`career-item career-${entry.type}`}>
+                <span className="career-node" aria-hidden="true">
+                  {entry.type === "work" ? (
+                    <HiOutlineBriefcase />
+                  ) : (
+                    <HiOutlineAcademicCap />
+                  )}
+                </span>
+                <Reveal>
+                  <article className="career-card">
+                    <div className="career-card-top">
+                      <span className="career-date">{entry.date}</span>
+                      <span>{entry.location}</span>
+                    </div>
+                    <div className="career-role">
+                      <div>
+                        <h2>{entry.title}</h2>
+                        <p>{entry.company}</p>
+                      </div>
+                      <div className="career-metric">
+                        <strong>{entry.metric}</strong>
+                        <span>{entry.metricLabel}</span>
+                      </div>
+                    </div>
+                    <ul className="career-details">
+                      {entry.description.map((detail) => (
+                        <li key={detail}>{detail}</li>
+                      ))}
+                    </ul>
+                    <div className="portfolio-tags">
+                      {entry.tags.map((tag) => (
+                        <span key={tag}>{tag}</span>
+                      ))}
+                    </div>
+                  </article>
+                </Reveal>
+              </li>
+            ))}
+          </m.ol>
+        </AnimatePresence>
       </div>
-    </div>
+      <PageNext to="/project" label="THE WORK IN PRACTICE">
+        Selected projects
+      </PageNext>
+    </PageShell>
   );
 }
-
-export default Experience;
