@@ -770,6 +770,14 @@
 .github-calendar-scroll > article {
   margin-inline: auto;
 }
+.github-panel-stale-note {
+  margin: 8px 0 0;
+  text-align: center;
+  color: #7c8a88;
+  font:
+    italic 10px "JetBrains Mono",
+    monospace;
+}
 .career-layout {
   display: grid;
   grid-template-columns: 220px minmax(0, 1fr);
