@@ -17,7 +17,7 @@ import {
 import Home2 from "./Home2";
 import CodeWorkspace from "./CodeWorkspace";
 import { Reveal } from "./MotionPrimitives";
-import Orbit, { Sky } from "./Orbit";
+import Hangar from "./Hangar";
 import "./Home.css";
 
 const ROLES = [
@@ -94,8 +94,7 @@ function HomeContent({ ready }) {
         aria-hidden="true"
       />
       <section className="home-hero" aria-labelledby="home-title">
-        <Sky />
-        <div className="horizon" aria-hidden="true" />
+        <Hangar still={still} />
         <div className="home-shell">
           <div className="home-hero-meta">
             <span>
@@ -176,9 +175,7 @@ function HomeContent({ ready }) {
                 </Link>
               </m.div>
             </m.div>
-            <div className="flight">
-              <Orbit still={still} />
-            </div>
+
           </div>
           <div className="home-hero-bottom">
             <div className="home-location">

@@ -72,28 +72,6 @@
   overflow: hidden;
   padding-top: 94px;
 }
-.horizon {
-  position: absolute;
-  top: 79%;
-  right: -64%;
-  width: 150%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle closest-side,
-    #06081a 93%,
-    #11133b 97%,
-    #392c80 99%,
-    #9975ff 99.8%,
-    white
-  );
-  box-shadow:
-    0 -3px 8px #dafcff,
-    0 -10px 36px #966aff,
-    0 -25px 100px #714eff;
-  transform: rotate(-12deg) scaleY(0.8);
-  transform-origin: 50% 0;
-}
 .home-hero::after {
   content: "";
   position: absolute;
@@ -169,79 +147,6 @@
   background: #8efbff;
   box-shadow: 0 0 12px cyan;
 }
-.flight {
-  position: relative;
-  min-width: 0;
-}
-.orbit {
-  width: 100%;
-  overflow: visible;
-  display: block;
-}
-.float-bot {
-  animation: hoverBot 5s ease-in-out infinite;
-}
-.bot-head {
-  animation: nod 7s ease-in-out infinite;
-  transform-origin: 290px 300px;
-}
-.bot-arm {
-  animation: wave 6s ease-in-out infinite;
-  transform-origin: 220px 345px;
-}
-.gaze {
-  transition: transform 0.22s ease-out;
-}
-.blink {
-  animation: blink 5.3s infinite;
-  transform-origin: 260px 216px;
-}
-.beacon {
-  filter: drop-shadow(0 0 7px #50eaff);
-}
-.thrust {
-  animation: pulse 0.38s ease-in-out alternate infinite;
-}
-@keyframes pulse {
-  to {
-    opacity: 0.55;
-  }
-}
-@keyframes hoverBot {
-  50% {
-    transform: translateY(-23px) rotate(-2deg);
-  }
-}
-@keyframes nod {
-  40%,
-  60% {
-    transform: rotate(-8deg);
-  }
-}
-@keyframes wave {
-  20%,
-  55% {
-    transform: rotate(0);
-  }
-  30%,
-  46% {
-    transform: rotate(70deg);
-  }
-  38% {
-    transform: rotate(46deg);
-  }
-}
-@keyframes blink {
-  0%,
-  42%,
-  46%,
-  100% {
-    transform: scaleY(1);
-  }
-  44% {
-    transform: scaleY(0.06);
-  }
-}
 .home-still * {
   animation-play-state: paused !important;
 }
@@ -293,10 +198,6 @@
   .home-name {
     font-size: min(19vw, 108px);
   }
-  .flight {
-    width: min(85%, 395px);
-    margin: 15px auto 0;
-  }
   .home-hero-meta {
     font-size: 9px;
   }
@@ -310,15 +211,111 @@
   .home-intro {
     line-height: 1.6;
   }
-  .horizon {
-    top: 91%;
-    width: 240%;
-  }
   .sky {
     background:
       radial-gradient(ellipse at 55% 74%, #5234ab99, transparent 43%), #06081a;
   }
   .home-navigation .home-nav-logo {
     font-size: 15px !important;
+  }
+}
+
+.hangar {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  container-type: size;
+  background: #04050a;
+}
+.hangar img,
+.hangar canvas {
+  position: absolute;
+  max-width: none;
+  width: max(100%, 152cqh);
+  height: clamp(100%, 50cqw, 116cqh);
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+}
+.hangar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #030512de, #03051299 28%, transparent 54%),
+    linear-gradient(#06081a55, transparent 24%, transparent 86%, #06081a99);
+}
+.home-hero-layout {
+  grid-template-columns: 46% 1fr;
+}
+.home-name {
+  font-size: min(8.5vw, 128px);
+}
+.home-hero-copy {
+  text-shadow: 0 2px 14px #0009;
+}
+.home-name-accent,
+.home-actions {
+  text-shadow: none;
+}
+.home-intro {
+  color: #d3d5e3;
+}
+.home-motion-toggle {
+  background: #080d20dc;
+}
+@media (max-aspect-ratio: 6/5), (max-width: 760px) {
+  .home-hero {
+    padding-top: 80px;
+  }
+  .home-hero > .home-shell {
+    min-height: 0;
+  }
+  .hangar {
+    top: 60px;
+    bottom: auto;
+    height: 85vw;
+  }
+  .hangar img,
+  .hangar canvas {
+    width: 151vw;
+    height: 100%;
+    right: 0;
+    left: auto;
+    transform: none;
+    top: 0;
+  }
+  .hangar::after {
+    background: linear-gradient(
+      #06081a88,
+      transparent 25%,
+      transparent 72%,
+      #06081a 100%
+    );
+  }
+  .home-hero-layout {
+    display: block;
+    padding: calc(75vw - 60px) 0 35px;
+  }
+  .home-name {
+    display: flex;
+    gap: 0.19em;
+    font-size: 13vw;
+    margin: 12px 0;
+  }
+  .home-name-star {
+    display: none;
+  }
+  .home-hero-copy {
+    max-width: none;
+  }
+  .home-hero-meta > span {
+    text-shadow: 0 1px 4px black;
+  }
+  .home-hero-meta {
+    color: white;
+  }
+  .home-intro {
+    max-width: 540px;
   }
 }
