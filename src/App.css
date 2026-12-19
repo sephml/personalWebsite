@@ -15,7 +15,7 @@ body {
   min-height: 80vh;
   padding: 100px 24px;
   background: #0b0e11;
-  color: #d4fa8c;
+  color: var(--signal);
   font:
     12px "JetBrains Mono",
     monospace;

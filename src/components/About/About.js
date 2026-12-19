@@ -47,7 +47,7 @@ export default function About() {
                 width="697"
                 height="570"
               />
-              <span aria-hidden="true">✳</span>
+              <span aria-hidden="true">✦</span>
             </div>
             <dl>
               {[

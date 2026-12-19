@@ -66,7 +66,7 @@ function NavBar() {
               fontFamily: "'JetBrains Mono', monospace",
               fontWeight: 600,
               fontSize: "1.1rem",
-              color: "#10b981",
+              color: "#ffcf53",
               letterSpacing: "0.02em",
               textDecoration: "none",
             }}
@@ -78,13 +78,13 @@ function NavBar() {
                 rx="20"
                 ry="8"
                 transform="rotate(-35 20 20)"
-                stroke="#ac99ff"
+                stroke="#ffe4a0"
                 fill="none"
                 strokeWidth="2"
               />
               <path
                 d="M20 1Q22 18 36 20Q22 22 20 39Q18 22 4 20Q18 18 20 1"
-                fill="#85faff"
+                fill="#ffbf3c"
               />
             </svg>
             sep.aminian
@@ -107,12 +107,12 @@ function NavBar() {
                     borderRadius: "8px",
                     fontSize: "0.875rem",
                     fontWeight: isActive(item.path) ? 600 : 400,
-                    color: isActive(item.path) ? "#10b981" : "#888888",
+                    color: isActive(item.path) ? "#ffcf53" : "#888888",
                     background: isActive(item.path)
-                      ? "rgba(16,185,129,0.08)"
+                      ? "rgba(255,207,83,0.08)"
                       : "transparent",
                     border: isActive(item.path)
-                      ? "1px solid rgba(16,185,129,0.2)"
+                      ? "1px solid rgba(255,207,83,0.2)"
                       : "1px solid transparent",
                     transition: "all 0.15s ease",
                     textDecoration: "none",
@@ -187,9 +187,9 @@ function NavBar() {
                   borderRadius: "8px",
                   fontSize: "0.9rem",
                   fontWeight: isActive(item.path) ? 600 : 400,
-                  color: isActive(item.path) ? "#10b981" : "#888888",
+                  color: isActive(item.path) ? "#ffcf53" : "#888888",
                   background: isActive(item.path)
-                    ? "rgba(16,185,129,0.08)"
+                    ? "rgba(255,207,83,0.08)"
                     : "transparent",
                   marginBottom: "4px",
                   textDecoration: "none",

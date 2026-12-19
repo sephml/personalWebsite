@@ -19,7 +19,8 @@
   font-size: clamp(48px, 6.9vw, 100px);
   font-weight: 500;
   line-height: 1.06;
-  letter-spacing: -0.065em;
+  letter-spacing: -0.048em;
+  word-spacing: 0.046em;
   color: var(--home-text);
 }
 .portfolio-title em,
@@ -27,13 +28,14 @@
 .about-story h2 em,
 .career-sidebar-note em,
 .resume-summary h2 em {
-  font-family: Georgia, "Times New Roman", serif;
-  color: var(--home-lilac);
+  font-family: inherit;
+  font-style: normal;
+  color: var(--ember);
   font-weight: 400;
   letter-spacing: -0.055em;
 }
 .portfolio-title > span {
-  color: var(--home-lime);
+  color: var(--signal);
 }
 .portfolio-heading-action {
   flex-shrink: 0;
@@ -49,18 +51,18 @@
   margin: 0;
 }
 .portfolio-intro a {
-  color: var(--home-lime);
+  color: var(--signal);
 }
 .portfolio-text-link {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: var(--home-lime);
+  color: var(--signal);
   font-size: 12px;
   white-space: nowrap;
 }
 .portfolio-text-link:hover {
-  color: #ddfcff;
+  color: #ffe6a3;
 }
 .portfolio-text-link > svg {
   font-size: 18px;
@@ -70,12 +72,12 @@
   font:
     9px "JetBrains Mono",
     monospace;
-  color: #aebae8;
+  color: #d8bc85;
   letter-spacing: 0.12em;
   line-height: 1.7;
 }
 .portfolio-panel {
-  background: linear-gradient(115deg, #191b39, #10122b);
+  background: linear-gradient(115deg, #1c2125, #101316);
   border: 1px solid #30383b;
   border-radius: 7px;
 }
@@ -105,9 +107,9 @@
     monospace;
   line-height: 1.4;
   border-radius: 3px;
-  color: #b3e6ff;
-  border: 1px solid #82f4ff24;
-  background: #82f4ff05;
+  color: #ffdf9e;
+  border: 1px solid #ffcf5324;
+  background: #ffcf5305;
 }
 .portfolio-filters {
   display: flex;
@@ -121,7 +123,7 @@
   gap: 16px;
   min-height: 41px;
   padding: 10px 15px;
-  background: #181b34;
+  background: #191d21;
   color: #b7bdbd;
   border: 1px solid #343c40;
   border-radius: 4px;
@@ -138,13 +140,13 @@
   opacity: 0.7;
 }
 .portfolio-filters button:hover {
-  border-color: #8b9e70;
-  color: var(--home-lime);
+  border-color: #cca269;
+  color: var(--signal);
 }
 .portfolio-filters button[aria-pressed="true"] {
-  color: #19220d;
-  background: var(--home-lime);
-  border-color: var(--home-lime);
+  color: #191408;
+  background: var(--signal);
+  border-color: var(--signal);
 }
 .project-toolbar {
   display: flex;
@@ -175,14 +177,14 @@
   flex-direction: column;
   overflow: hidden;
   border: 1px solid #333b3f;
-  background: #101329;
+  background: #111519;
   border-radius: 8px;
   transition:
     border-color 0.25s,
     box-shadow 0.25s;
 }
 .portfolio-project-card:hover {
-  border-color: #849969;
+  border-color: #b48b49;
   box-shadow: 0 15px 45px #0002;
 }
 .project-featured {
@@ -211,11 +213,11 @@
   font:
     8px "JetBrains Mono",
     monospace;
-  color: #a7b29c;
+  color: #c7bcaa;
 }
 .project-card-meta > span:first-child {
   text-transform: uppercase;
-  color: var(--home-lime);
+  color: var(--signal);
   letter-spacing: 0.1em;
 }
 .project-card-meta > span:last-child {
@@ -235,7 +237,7 @@
 .project-subtitle {
   font-size: 12px;
   line-height: 1.6;
-  color: #c3b6e4;
+  color: #ffb481;
   margin: 0 0 18px;
 }
 .project-description {
@@ -254,7 +256,7 @@
   margin-bottom: 20px;
 }
 .project-outcome > span {
-  color: var(--home-lime);
+  color: var(--signal);
   font-size: 18px;
 }
 .project-card-links {
@@ -270,7 +272,7 @@
   gap: 9px;
   align-items: center;
   font-size: 11px;
-  color: var(--home-lime);
+  color: var(--signal);
 }
 .project-card-links a > svg:last-child {
   transition: transform 0.2s;
@@ -288,8 +290,8 @@
     monospace;
 }
 .project-art {
-  --art-color: #82f4ff;
-  --art-bg: #192244;
+  --art-color: var(--signal);
+  --art-bg: #29251c;
   display: flex;
   flex-direction: column;
   position: relative;
@@ -305,9 +307,9 @@
   overflow: hidden;
   padding: 48px 24px 42px;
 }
-.art-lilac {
-  --art-color: #cbb6f4;
-  --art-bg: #272333;
+.art-copper {
+  --art-color: #ffa070;
+  --art-bg: #2d201c;
 }
 .art-blue {
   --art-color: #a1cbe8;
@@ -588,15 +590,15 @@
   font:
     9px "JetBrains Mono",
     monospace;
-  background: #b39aff0a;
-  color: #c8b9e5;
-  border: 1px solid #b39aff30;
+  background: #ff96510a;
+  color: #ffc998;
+  border: 1px solid #ff965130;
   border-radius: 3px;
 }
 .about-identity {
   overflow: hidden;
-  background: #c6b4e8;
-  color: #252034;
+  background: #d9d3c3;
+  color: #17191b;
   border-radius: 7px;
 }
 .about-identity-portrait {
@@ -616,7 +618,7 @@
   position: absolute;
   right: 15px;
   bottom: 10px;
-  color: #82f4ff;
+  color: var(--signal);
   font-size: 80px;
 }
 .about-identity dl {
@@ -629,7 +631,7 @@
   align-items: baseline;
   gap: 14px;
   padding-block: 15px;
-  border-top: 1px solid #25203430;
+  border-top: 1px solid #17191b30;
 }
 .about-identity dt {
   font:
@@ -689,10 +691,10 @@
 .skill-item svg {
   flex: 0 0 22px;
   font-size: 22px;
-  color: #c5d8b0;
+  color: #ded0b2;
 }
 .skill-item:hover {
-  color: var(--home-lime);
+  color: var(--signal);
 }
 .tool-grid {
   display: grid;
@@ -709,12 +711,12 @@
   padding: 28px 15px;
   min-height: 150px;
   border: 1px solid #354043;
-  background: #161931;
+  background: #171c21;
   border-radius: 6px;
 }
 .tool-tile > svg {
   font-size: 35px;
-  color: #c6b4e8;
+  color: #ffb575;
 }
 .tool-tile > span:not(.tool-tile-corner) {
   color: #c0c9c8;
@@ -726,10 +728,10 @@
   position: absolute;
   top: 10px;
   right: 12px;
-  color: #778d67;
+  color: #ac8854;
 }
 .tool-tile:hover {
-  border-color: #8c9c77;
+  border-color: #b3986b;
 }
 .github-panel {
   padding: 27px;
@@ -745,7 +747,7 @@
     monospace;
 }
 .github-panel-top a {
-  color: var(--home-lime);
+  color: var(--signal);
 }
 .github-calendar-scroll {
   overflow-x: auto;
@@ -799,7 +801,7 @@
   margin-top: 18px;
 }
 .career-sidebar-note em {
-  color: var(--home-lime);
+  color: var(--signal);
 }
 .career-timeline {
   list-style: none;
@@ -810,7 +812,7 @@
   position: relative;
   padding-left: 35px;
   padding-bottom: 30px;
-  border-left: 1px solid #47503f;
+  border-left: 1px solid #665639;
 }
 .career-item:last-child {
   padding-bottom: 0;
@@ -823,21 +825,21 @@
   height: 33px;
   display: grid;
   place-items: center;
-  background: #172141;
-  border: 1px solid #758c5e;
+  background: #24211a;
+  border: 1px solid #b28547;
   border-radius: 50%;
-  color: #82f4ff;
+  color: var(--signal);
   font-size: 16px;
 }
 .career-education .career-node {
-  background: #23202d;
-  border-color: #8a79a7;
-  color: #c6b4e8;
+  background: #28201c;
+  border-color: #ab6c45;
+  color: #ffb575;
 }
 .career-card {
   padding: 28px 30px;
   border: 1px solid #34403c;
-  background: linear-gradient(115deg, #191b39, #10122b);
+  background: linear-gradient(115deg, #1c2125, #101316);
   border-radius: 7px;
 }
 .career-card-top {
@@ -850,7 +852,7 @@
   color: #9ca9a8;
 }
 .career-date {
-  color: #c4d9aa;
+  color: #f5d99f;
 }
 .career-role {
   display: flex;
@@ -868,7 +870,7 @@
   color: #f0f2ea;
 }
 .career-role > div:first-child > p {
-  color: #c6b4e8;
+  color: #ffb575;
   font-size: 13px;
   margin: 0;
 }
@@ -878,7 +880,7 @@
 }
 .career-metric strong {
   display: block;
-  color: var(--home-lime);
+  color: var(--signal);
   font-size: 37px;
   font-weight: 500;
   letter-spacing: -0.06em;
@@ -887,7 +889,7 @@
 .career-metric > span {
   display: block;
   margin-top: 7px;
-  color: #a8b39e;
+  color: #bcb8aa;
   font:
     8px/1.6 "JetBrains Mono",
     monospace;
@@ -911,11 +913,11 @@
   content: "↗";
   position: absolute;
   left: 0;
-  color: #a6c081;
+  color: #f8c26a;
   font-size: 10px;
 }
 .career-education .career-metric strong {
-  color: #c6b4e8;
+  color: #ffb575;
 }
 .resume-layout {
   display: grid;
@@ -931,7 +933,7 @@
   padding: 28px;
 }
 .resume-document-icon {
-  color: #c6b4e8;
+  color: #ffb575;
   font-size: 40px;
   margin-bottom: 30px;
 }
@@ -959,7 +961,7 @@
   font-size: 27px;
   font-weight: 500;
   letter-spacing: -0.05em;
-  color: var(--home-lime);
+  color: var(--signal);
 }
 .resume-summary dd {
   margin: 5px 0 0;
@@ -1012,14 +1014,14 @@
   text-align: center;
 }
 .resume-message a {
-  color: #82f4ff;
+  color: var(--signal);
 }
 .portfolio-footer {
   position: relative;
   z-index: 1;
   padding: 43px 0 25px;
-  background: #06081a;
-  border-top: 1px solid #30314e;
+  background: var(--hull);
+  border-top: 1px solid #343a3c;
 }
 .portfolio-footer-top {
   display: flex;
@@ -1033,14 +1035,14 @@
     20px "JetBrains Mono",
     monospace;
   letter-spacing: -0.05em;
-  color: #fafaff;
+  color: #fcf8ed;
   text-decoration: none;
 }
 .portfolio-footer-brand:hover {
-  color: #82f4ff;
+  color: var(--signal);
 }
 .portfolio-footer-brand > span {
-  color: #82f4ff;
+  color: var(--signal);
 }
 .portfolio-footer-links {
   display: flex;
@@ -1056,10 +1058,10 @@
   text-decoration: none;
 }
 .portfolio-footer-links a:hover {
-  color: #82f4ff;
+  color: var(--signal);
 }
 .portfolio-footer-links svg:last-child {
-  color: #82f4ff;
+  color: var(--signal);
 }
 .portfolio-footer-bottom {
   display: flex;
@@ -1068,14 +1070,14 @@
   flex-wrap: wrap;
   gap: 15px;
   padding-top: 22px;
-  border-top: 1px solid #30314e;
+  border-top: 1px solid #343a3c;
   color: #97a19d;
   font:
     8px "JetBrains Mono",
     monospace;
 }
 .portfolio-footer-bottom > span > span {
-  color: #82f4ff;
+  color: var(--signal);
 }
 .portfolio-footer-bottom button {
   display: flex;
@@ -1083,13 +1085,13 @@
   gap: 10px;
   border: 0;
   background: none;
-  color: #b9c9a6;
+  color: #cfbf9f;
   font: inherit;
   padding: 5px 0;
 }
 .portfolio-footer a:focus-visible,
 .portfolio-footer button:focus-visible {
-  outline: 2px solid #82f4ff !important;
+  outline: 2px solid var(--signal) !important;
   outline-offset: 5px;
 }
 @media (max-width: 1199px) {

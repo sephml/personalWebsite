@@ -1,6 +1,6 @@
 .home-navigation {
-  background: #06081a99 !important;
-  border-bottom: 1px solid #aaaaff18 !important;
+  background: #090b0d99 !important;
+  border-bottom: 1px solid #ffe3a818 !important;
 }
 .home-navigation .home-nav-logo {
   display: flex;
@@ -9,11 +9,11 @@
   color: white !important;
 }
 .home-navigation a:not([aria-current]):not(.home-nav-logo) {
-  color: #bbbdda !important;
+  color: #c5c9ca !important;
 }
 .home-navigation a:not([aria-current]):hover {
   color: white !important;
-  background: #a38aff22 !important;
+  background: #ffce5722 !important;
 }
 .sky {
   position: absolute;
@@ -21,8 +21,8 @@
   overflow: hidden;
   pointer-events: none;
   background:
-    radial-gradient(ellipse at 78% 64%, #7049d577, transparent 39%),
-    radial-gradient(ellipse at 65% 30%, #22235f99, transparent 55%), #06081a;
+    radial-gradient(ellipse at 78% 64%, #98502777, transparent 39%),
+    radial-gradient(ellipse at 65% 30%, #17334599, transparent 55%), var(--hull);
 }
 .sky svg {
   mask-image: linear-gradient(90deg, #0005, #000 70%);
@@ -33,7 +33,7 @@
   top: 20%;
   width: 155px;
   height: 2px;
-  background: linear-gradient(90deg, white, #989aff88, transparent);
+  background: linear-gradient(90deg, white, #ffe3b388, transparent);
   animation: meteor 9s linear infinite;
   opacity: 0;
 }
@@ -76,7 +76,7 @@
   content: "";
   position: absolute;
   inset: 78% 0 0;
-  background: linear-gradient(transparent, #06081a);
+  background: linear-gradient(transparent, #090b0d);
   pointer-events: none;
 }
 .home-hero > .home-shell {
@@ -90,37 +90,35 @@
 .home-hero-meta,
 .home-location,
 .home-scroll-link {
-  color: #c1c3df;
+  color: #d6d8d4;
 }
 .home-motion-toggle,
 .home-button-secondary {
-  background: #12132eb3;
-  border-color: #8589c366;
-  color: #eeeaff;
-  border-radius: 100px;
+  background: #12171ab3;
+  border-color: #ccd5d966;
+  color: #faf5e9;
+  border-radius: 3px;
 }
 .home-motion-toggle:hover,
 .home-button-secondary:hover {
-  border-color: #a694ff;
+  border-color: var(--signal);
 }
 .home-name {
-  font-size: min(9.6vw, 140px);
-  letter-spacing: -0.047em;
   line-height: 0.97;
   margin: 18px 0;
 }
 .home-name-accent,
 .portfolio-title em,
 .lab em {
-  background: linear-gradient(105deg, #92edff, #a9a7ff 52%, #dfaaff);
+  background: linear-gradient(105deg, #ffe381, #ffcf53 52%, #ffaf43);
   background-clip: text;
   color: transparent;
 }
 .home-name-dot {
-  color: #cda4ff;
+  color: #ff9a3e;
 }
 .home-name-star {
-  color: #8bf8ff;
+  color: var(--signal);
   animation: spin 18s linear infinite;
   vertical-align: 0.7em;
 }
@@ -134,18 +132,59 @@
   letter-spacing: -0.04em;
 }
 .home-role-mark {
-  color: var(--home-lime);
+  color: var(--signal);
 }
 .home-button-primary {
-  background: linear-gradient(105deg, #89f7ff, #b4b2ff);
+  background: linear-gradient(105deg, #ffdb70, #ffc446);
   border: 0;
-  border-radius: 100px;
-  box-shadow: 0 4px 30px #829aff33;
-  color: #080c24;
+  border-radius: 3px;
+  box-shadow: 0 4px 30px #ffb13033;
+  color: #171308;
 }
 .home-location-dot {
-  background: #8efbff;
-  box-shadow: 0 0 12px cyan;
+  background: var(--ice);
+  box-shadow: 0 0 12px var(--ice);
+}
+.home-button,
+.home-motion-toggle,
+.home-navigation a:not(.home-nav-logo) {
+  font-family: "JetBrains Mono", monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.055em;
+}
+.home-navigation a:not(.home-nav-logo) {
+  font-size: 12px !important;
+  border-radius: 3px !important;
+}
+.home-navigation a[aria-current="page"] {
+  box-shadow: inset 0 -2px var(--signal);
+}
+.home-button {
+  font-size: 12px;
+}
+.home-button-primary {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    0 100%
+  );
+}
+.home-button-primary:focus-visible {
+  clip-path: none;
+}
+.home-eyebrow {
+  color: #d5d5cc;
+}
+.home-hairline {
+  height: 9px;
+  width: 35px;
+  background: repeating-linear-gradient(
+    -60deg,
+    var(--signal) 0 3px,
+    transparent 3px 7px
+  );
 }
 .home-still * {
   animation-play-state: paused !important;
@@ -213,7 +252,8 @@
   }
   .sky {
     background:
-      radial-gradient(ellipse at 55% 74%, #5234ab99, transparent 43%), #06081a;
+      radial-gradient(ellipse at 55% 74%, #63371699, transparent 43%),
+      var(--hull);
   }
   .home-navigation .home-nav-logo {
     font-size: 15px !important;
@@ -242,14 +282,17 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, #030512de, #03051299 28%, transparent 54%),
-    linear-gradient(#06081a55, transparent 24%, transparent 86%, #06081a99);
+    linear-gradient(90deg, #050708de, #05070899 28%, transparent 54%),
+    linear-gradient(#090b0d55, transparent 24%, transparent 86%, #090b0d99);
 }
 .home-hero-layout {
   grid-template-columns: 46% 1fr;
 }
 .home-name {
-  font-size: min(8.5vw, 128px);
+  font-size: min(8.15vw, 124px);
+  text-transform: uppercase;
+  letter-spacing: -0.055em;
+  font-weight: 900;
 }
 .home-hero-copy {
   text-shadow: 0 2px 14px #0009;
@@ -259,10 +302,10 @@
   text-shadow: none;
 }
 .home-intro {
-  color: #d3d5e3;
+  color: #deded9;
 }
 .home-motion-toggle {
-  background: #080d20dc;
+  background: #101317dc;
 }
 @media (max-aspect-ratio: 6/5), (max-width: 760px) {
   .home-hero {
@@ -287,10 +330,10 @@
   }
   .hangar::after {
     background: linear-gradient(
-      #06081a88,
+      #090b0d88,
       transparent 25%,
       transparent 72%,
-      #06081a 100%
+      #090b0d 100%
     );
   }
   .home-hero-layout {
@@ -300,7 +343,7 @@
   .home-name {
     display: flex;
     gap: 0.19em;
-    font-size: 13vw;
+    font-size: 11.4vw;
     margin: 12px 0;
   }
   .home-name-star {

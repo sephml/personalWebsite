@@ -15,7 +15,7 @@ export const projects = [
     category: "AI systems",
     kind: "Professional work",
     visual: "documents",
-    tone: "lime",
+    tone: "gold",
     featured: true,
     description:
       "A production document-understanding system for EPO communication forms. Azure Document Intelligence, hybrid BM25 and dense-vector retrieval, and GPT-4.1 turn complex correspondence into structured data.",
@@ -35,7 +35,7 @@ export const projects = [
     category: "AI systems",
     kind: "Personal project · In development",
     visual: "pipeline",
-    tone: "lilac",
+    tone: "copper",
     description:
       "A self-hosted YouTube content pipeline for a historical-stories channel, designed for Raspberry Pi 5. Scheduled stages, provider integrations, spend tracking and a review dashboard run behind FastAPI, with SQLite migrations and Docker deployment.",
     outcome: "Self-hosted on Raspberry Pi 5",
@@ -63,7 +63,7 @@ export const projects = [
     category: "AI systems",
     kind: "Professional work",
     visual: "monitor",
-    tone: "lilac",
+    tone: "copper",
     description:
       "An agentic monitoring flow that runs hourly, clustering user-raised tickets and linking related reports to custom team tickets. Production logs, monitoring graphs and charts sit alongside those clusters in one operational view.",
     outcome: "Hourly ticket clustering",
@@ -96,7 +96,7 @@ export const projects = [
     category: "AI systems",
     kind: "Team lead · Apr 2024–Present",
     visual: "retrieval",
-    tone: "lime",
+    tone: "gold",
     description:
       "Led a team building a scalable pipeline for one million planning application PDFs. Pinecone retrieval and distributed processing support GPT-4 extraction of 140+ features, a source-referenced planning assistant, and facet-based search.",
     outcome: "1M PDFs · 140+ extracted features",
@@ -132,7 +132,7 @@ export const projects = [
     category: "Applications",
     kind: "Personal project",
     visual: "music",
-    tone: "lime",
+    tone: "gold",
     description:
       "A Spotify-like music application written in C++, with song, user, playlist and filter modules. An object-oriented exploration of the systems behind a music library.",
     outcome: "Object-oriented application design",
@@ -161,7 +161,7 @@ export const projects = [
     category: "Research",
     kind: "ML research",
     image: nlp,
-    tone: "lilac",
+    tone: "copper",
     description:
       "Neural architectures for language modelling, machine translation, named entity recognition and co-reference resolution, using PyTorch and TensorFlow with contextual embeddings and attention.",
     technologies: ["PyTorch", "TensorFlow", "BERT", "ELMO", "Attention"],
@@ -175,7 +175,7 @@ export const projects = [
     category: "Research",
     kind: "ML research",
     image: vision,
-    tone: "lime",
+    tone: "gold",
     description:
       "Implementations of convolutional architectures including GoogLeNet, VGG16 and ResNet, exploring image classification on MNIST and CIFAR-10 alongside super-resolution and generative models.",
     technologies: ["PyTorch", "CNNs", "ResNet", "VGG16", "CUDA"],
@@ -203,7 +203,7 @@ export const projects = [
     category: "Research",
     kind: "Algorithm design",
     image: mcts,
-    tone: "lilac",
+    tone: "copper",
     description:
       "Monte Carlo tree search with RAVE, parallel search and custom heuristics for the Pommerman multi-agent game environment.",
     technologies: ["Java", "MCTS", "RAVE", "Game AI"],

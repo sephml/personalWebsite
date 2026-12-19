@@ -69,7 +69,7 @@ const LAYERS = [
     icon: HiOutlineCodeBracket,
     name: "Interface",
     tech: "JavaScript · React",
-    color: "lime",
+    color: "gold",
   },
   {
     icon: HiOutlineCommandLine,
@@ -81,13 +81,13 @@ const LAYERS = [
     icon: HiOutlineCpuChip,
     name: "Intelligence",
     tech: "PyTorch · LLMs",
-    color: "purple",
+    color: "copper",
   },
   {
     icon: HiOutlineCloud,
     name: "Infrastructure",
     tech: "Azure · CI/CD",
-    color: "lime",
+    color: "gold",
   },
 ];
 

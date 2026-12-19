@@ -104,7 +104,7 @@ export default function Home2({ still }) {
               travelling, and gaming to stay creative.
             </p>
             <span className="home-personal-symbol" aria-hidden="true">
-              ✳
+              ✦
             </span>
           </Reveal>
         </div>

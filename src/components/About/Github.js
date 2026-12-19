@@ -8,10 +8,10 @@ const CACHE_KEY = `github-contributions:${USERNAME}`;
 
 const THEME = {
   level0: "#25323a",
-  level1: "#24583b",
-  level2: "#3d9650",
-  level3: "#82d85b",
-  level4: "#d4fa8c",
+  level1: "#665026",
+  level2: "#aa7025",
+  level3: "#e7a42f",
+  level4: "#ffcf53",
 };
 
 function byDateAscending(a, b) {

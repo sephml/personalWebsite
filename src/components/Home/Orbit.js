@@ -23,7 +23,7 @@ export function Sky() {
           width="700"
           height="500"
           patternUnits="userSpaceOnUse"
-          fill="#eeeaff"
+          fill="#faf5e9"
         >
           {stars}
           <path d="M100 94l1 5 5 1-5 1-1 5-1-5-5-1 5-1z" />
