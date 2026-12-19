@@ -90,7 +90,7 @@ function track(run, t, pursuer) {
 }
 
 // Hull sections run nose to tail. Local axes are forward, down, starboard.
-function airframe(wide) {
+function spacecraft(crescent) {
   const faces = [];
   function loft(sections, tone, offset = 0) {
     let last;
@@ -108,74 +108,155 @@ function airframe(wide) {
       last = ring;
     }
   }
-  loft(
-    [
-      [50, 1, 0.25, 0.25],
-      [16, 0, 6, 5],
-      [-8, 0, 10, 8],
-      [-30, 1, 7, 5],
-    ],
-    0.86,
-  );
-  loft(
-    [
-      [25, -4, 1, 1],
-      [12, -6, 5, 5],
-      [2, -6, 5, 2],
-    ],
-    0.32,
-  );
-  for (const sign of [-1, 1]) {
-    const tip = sign * (wide ? 43 : 32);
-    faces.push([
-      0.85,
-      [
-        [17, 1, sign * 4],
-        [-15, -1, tip],
-        [-26, 0, tip],
-        [-21, 2, sign * 4],
-      ],
-    ]);
-    faces.push([
-      0.42,
-      [
-        [5, 0, sign * 9],
-        [-20, 0, tip],
-        [-23, 0, tip],
-        [-4, 0, sign * 9],
-      ],
-    ]);
-    faces.push([
-      0.62,
-      [
-        [-6, -2, sign * 10],
-        [-29, -19, sign * 17],
-        [-34, -18, sign * 18],
-        [-26, -1, sign * 10],
-      ],
-    ]);
+  const engines = [];
+  const strips = [];
+  if (crescent) {
+    // A vertical crescent around a suspended, dark observation pod.
     loft(
       [
-        [9, 0, 2, 2],
-        [-4, 0, 5, 5],
-        [-26, 0, 5, 5],
-        [-31, 0, 4, 4],
+        [18, 0, 1, 1],
+        [15, 0, 10, 10],
+        [6, 0, 14, 14],
+        [-7, 0, 13, 13],
+        [-17, 0, 7, 7],
+      ],
+      0.48,
+    );
+    loft(
+      [
+        [8, 0, 14, 14],
+        [3, 0, 16, 16],
+        [-4, 0, 15, 15],
+      ],
+      1.15,
+    );
+    loft(
+      [
+        [-9, 0, 8, 8],
+        [-21, 0, 10, 10],
+        [-31, 0, 7, 7],
       ],
       0.6,
-      sign * 10,
+    );
+    engines.push([-31, 0, 0]);
+    for (const sign of [-1, 1]) {
+      // Spanwise ribs form a curved shell with a silver bevel on the inside.
+      const ribs = [
+        [-21, 0, 10, 10],
+        [-18, 16, 12, 9],
+        [-9, 30, 12, 8],
+        [7, 41, 10, 6],
+        [26, 45, 8, 4],
+        [43, 43, 1, 1],
+      ];
+      let prev;
+      for (const [x, y, w, h] of ribs) {
+        const ring = [
+          [x + w, y * sign, 0],
+          [x + w * 0.6, y * sign, h],
+          [x - w, y * sign, h * 0.4],
+          [x - w, y * sign, -h * 0.4],
+          [x + w * 0.6, y * sign, -h],
+        ];
+        if (prev)
+          ring.forEach((p, i) => {
+            const j = (i + 1) % ring.length;
+            faces.push([
+              [1.65, 0.77, 0.32, 0.77, 1.65][i],
+              [p, ring[j], prev[j], prev[i]],
+            ]);
+          });
+        prev = ring;
+      }
+      strips.push(
+        [
+          [6, sign * 39, 0],
+          [26, sign * 43, 0],
+        ],
+        [
+          [14, 0, sign * 9],
+          [10, 0, sign * 13],
+        ],
+      );
+    }
+  } else {
+    // Short armored bridge with two independent, forward-reaching drive pods.
+    loft(
+      [
+        [16, 0, 2, 3],
+        [13, 0, 11, 8],
+        [2, 0, 19, 13],
+        [-15, 0, 18, 13],
+        [-27, 0, 11, 7],
+        [-28, 0, 1, 1],
+      ],
+      1.18,
     );
     loft(
       [
-        [-28, 0, 4.6, 4.6],
-        [-34, 0, 3.6, 3.6],
+        [18, -3, 1, 1],
+        [12, -6, 9, 6],
+        [0, -9, 10, 6],
+        [-7, -9, 8, 4],
       ],
-      0.26,
-      sign * 10,
+      0.29,
     );
+    loft(
+      [
+        [-3, 0, 30, 3],
+        [-12, 0, 31, 5],
+        [-18, 0, 30, 3],
+      ],
+      0.63,
+    );
+    for (const sign of [-1, 1]) {
+      const offset = sign * 26;
+      loft(
+        [
+          [49, 0, 2, 3],
+          [38, 0, 5, 6],
+          [7, 0, 6, 7],
+          [-5, 0, 9, 10],
+          [-22, 0, 9, 10],
+          [-29, 0, 7, 7],
+        ],
+        1.24,
+        offset,
+      );
+      loft(
+        [
+          [4, 0, 7, 8],
+          [-3, 0, 9, 10],
+          [-8, 0, 9.5, 10.5],
+        ],
+        0.34,
+        offset,
+      );
+      loft(
+        [
+          [-25, 0, 8, 8],
+          [-32, 0, 8, 8],
+          [-37, 0, 5, 5],
+        ],
+        0.45,
+        offset,
+      );
+      engines.push([-37, 0, offset]);
+      strips.push(
+        [
+          [35, -5, offset],
+          [8, -7, offset],
+        ],
+        [
+          [35, 5, offset],
+          [8, 7, offset],
+        ],
+      );
+    }
   }
-  return faces;
+  return { faces, engines, strips };
 }
-const models = [airframe(false), airframe(true)];
+const models = [spacecraft(false), spacecraft(true)];
 const colors = ["#60bcff", "#ff8052"];
 
 function glow(ctx, [x, y], radius, color, alpha) {
@@ -225,7 +306,7 @@ function fighter(ctx, buffer, run, t, pursuer, type) {
   buffer.clearRect(0, 0, pixels, pixels);
   buffer.save();
   buffer.translate(pixels / 2 - x, pixels / 2 - y);
-  const faces = models[type]
+  const faces = models[type].faces
     .map(([tone, verts]) => {
       const points = verts.map(transform);
       const [a, b, c] = points;
@@ -252,27 +333,12 @@ function fighter(ctx, buffer, run, t, pursuer, type) {
   const screen = (point) => project(transform(point));
   const visibility = Math.max(0, Math.min(1, (facing + 0.86) * 1.3));
   buffer.globalCompositeOperation = "lighter";
-  for (const sign of [-1, 1]) {
-    const tip = sign * (type ? 43 : 32);
-    // Reflected light along leading edges and the canopy.
-    streak(
-      buffer,
-      screen([17, 1, sign * 4]),
-      screen([-15, -1, tip]),
-      1.25 * scale,
-      "#98cfff",
-      0.56,
-    );
-    streak(
-      buffer,
-      screen([12, -10, sign * 2]),
-      screen([24, -4, sign * 2]),
-      scale,
-      "#bdeaff",
-      0.65,
-    );
-    const engine = screen([-34, 0, 10 * sign]);
-    const end = screen([-77, 0, 10 * sign]);
+  for (const [a, b] of models[type].strips) {
+    streak(buffer, screen(a), screen(b), scale * 1.6, color, 0.72);
+  }
+  for (const mount of models[type].engines) {
+    const engine = screen(mount);
+    const end = screen(add(mount, [-40, 0, 0]));
     const dx = end[0] - engine[0],
       dy = end[1] - engine[1];
     buffer.save();
