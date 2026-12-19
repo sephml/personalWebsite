@@ -1,10 +1,10 @@
 .home-page {
-  --home-bg: #0b0e11;
-  --home-text: #f3f2ed;
-  --home-muted: #a0a5aa;
-  --home-lime: #d4fa8c;
-  --home-lilac: #b9a3ef;
-  --home-line: #2a3035;
+  --home-bg: #06081a;
+  --home-text: #fafaff;
+  --home-muted: #babed7;
+  --home-lime: #82f4ff;
+  --home-lilac: #b39aff;
+  --home-line: #30314e;
   position: relative;
   overflow: clip;
   background: var(--home-bg);
@@ -57,38 +57,6 @@
   flex-direction: column;
   min-height: min(850px, calc(100svh - 106px));
 }
-.home-hero-grid {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(#d4fa8c06 1px, transparent 1px),
-    linear-gradient(90deg, #d4fa8c06 1px, transparent 1px);
-  background-size: 72px 72px;
-  mask-image: linear-gradient(90deg, transparent, #000 85%);
-  pointer-events: none;
-}
-.home-aura {
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-  filter: blur(80px);
-  opacity: 0.14;
-}
-.home-aura-one {
-  width: 480px;
-  height: 480px;
-  background: #7b66c3;
-  top: 5%;
-  right: -180px;
-}
-.home-aura-two {
-  width: 350px;
-  height: 350px;
-  background: #8fb94c;
-  bottom: 0;
-  right: 25%;
-  opacity: 0.06;
-}
 .home-hero-meta {
   display: flex;
   justify-content: space-between;
@@ -112,7 +80,7 @@
   flex: 0 0 auto;
   background: var(--home-lime);
   border-radius: 50%;
-  box-shadow: 0 0 13px #d4fa8c55;
+  box-shadow: 0 0 13px #82f4ff55;
 }
 .home-meta-divider {
   color: #52595e;
@@ -166,7 +134,7 @@
 .home-hairline {
   height: 1px;
   width: 56px;
-  background: #465044;
+  background: #535784;
 }
 .home-name {
   margin: 28px 0 30px;
@@ -258,9 +226,9 @@
   border: 1px solid var(--home-lime);
 }
 .home-button-primary:hover {
-  background: #e3ffb8;
+  background: #bcfaff;
   color: #151b0b;
-  box-shadow: 0 5px 25px #d4fa8c15;
+  box-shadow: 0 5px 25px #82f4ff15;
 }
 .home-button-secondary {
   border: 1px solid #41474c;
@@ -283,97 +251,13 @@
   padding: 20px 0 12px;
   perspective: 1000px;
 }
-.home-workspace-label,
-.home-workspace-caption {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font:
-    10px "JetBrains Mono",
-    monospace;
-  letter-spacing: 0.13em;
-  color: #8e959b;
-}
-.home-workspace-label {
-  padding: 0 7px 17px;
-}
-.home-workspace-label > span:last-child {
-  color: var(--home-lilac);
-  font-size: 16px;
-}
-.home-workspace-caption {
-  justify-content: flex-end;
-  gap: 12px;
-  padding: 22px 6px 0;
-  letter-spacing: 0.01em;
-  color: #a6ae9a;
-}
-.home-caption-line {
-  width: 34px;
-  height: 1px;
-  background: #6c7a55;
-}
-.home-orbit {
-  position: absolute;
-  inset: -26px -42px;
-  pointer-events: none;
-}
-.home-orbit-ring {
-  position: absolute;
-  inset: 0;
-  border: 1px solid #aaa1d426;
-  border-radius: 50%;
-}
-.home-orbit-ring > span {
-  position: absolute;
-  top: 15%;
-  left: 14%;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--home-lilac);
-  box-shadow: 0 0 22px #b9a3ef55;
-}
-.home-orbit-ring > span + span {
-  top: auto;
-  left: auto;
-  right: 14%;
-  bottom: 15%;
-  width: 5px;
-  height: 5px;
-  background: var(--home-lime);
-}
-.home-orbit-inner {
-  position: absolute;
-  inset: 22px -20px;
-  border: 1px dashed #d4fa8c18;
-  border-radius: 50%;
-  transform: rotate(-30deg);
-}
-.home-orbit-cross {
-  position: absolute;
-  color: #b9a3ef99;
-  font:
-    24px "JetBrains Mono",
-    monospace;
-}
-.home-orbit-cross-one {
-  top: -6px;
-  right: 15%;
-}
-.home-orbit-cross-two {
-  bottom: -3px;
-  left: 10%;
-}
 .home-tilt {
   position: relative;
   will-change: transform;
 }
 .home-editor {
   z-index: 2;
-  background: #11161c;
+  background: #101326;
   border: 1px solid #3d444c;
   border-radius: 12px;
   box-shadow:
@@ -388,7 +272,7 @@
   gap: 12px;
   height: 41px;
   padding: 0 16px;
-  background: #1c222a;
+  background: #1c2040;
   border-bottom: 1px solid #2e3540;
   color: #8e98a4;
   font:
@@ -418,7 +302,7 @@
 .home-editor-tabs {
   display: flex;
   border-bottom: 1px solid #2c333c;
-  background: #151b22;
+  background: #151833;
 }
 .home-editor-tabs button {
   position: relative;
@@ -440,7 +324,7 @@
 }
 .home-editor-tabs button.is-active {
   color: #eef2ed;
-  background: #11161c;
+  background: #101326;
 }
 .home-editor-tabs button:hover {
   color: var(--home-lime);
@@ -498,7 +382,7 @@
   padding: 3px 0 23px;
   overflow: auto;
   scrollbar-width: thin;
-  scrollbar-color: #4d5966 #11161c;
+  scrollbar-color: #4d5966 #101326;
   color: #d7e0e8;
   font:
     10.5px/1.95 "JetBrains Mono",
@@ -518,7 +402,7 @@
   transition: background 0.2s;
 }
 .home-code-line:hover {
-  background: #d4fa8c08;
+  background: #82f4ff08;
 }
 .home-line-number {
   display: inline-block;
@@ -535,7 +419,7 @@
   color: #c8abf2;
 }
 .home-token-str {
-  color: #d4fa8c;
+  color: #82f4ff;
 }
 .home-token-fn {
   color: #98c9f2;
@@ -554,7 +438,7 @@
   padding: 9px 15px;
   border-top: 1px solid #2b343d;
   color: #a9b69b;
-  background: #1c2420;
+  background: #202343;
   font:
     9px "JetBrains Mono",
     monospace;
@@ -591,7 +475,7 @@
   place-items: center;
   width: 32px;
   height: 32px;
-  background: #d4fa8c0e;
+  background: #82f4ff0e;
   color: var(--home-lime);
   border-radius: 5px;
   font-size: 20px;
@@ -602,7 +486,7 @@
 }
 .home-layer-purple .home-layer-icon {
   color: var(--home-lilac);
-  background: #b9a3ef0e;
+  background: #b39aff0e;
 }
 .home-layer strong {
   display: block;
@@ -714,7 +598,7 @@
 }
 .home-stack-ribbon {
   overflow: hidden;
-  border-block: 1px solid #d4fa8c33;
+  border-block: 1px solid #82f4ff33;
   background: var(--home-lime);
   color: #18210c;
   margin-top: 25px;
@@ -834,7 +718,7 @@
     22px "JetBrains Mono",
     monospace;
   color: #283719;
-  border: 4px solid #d4fa8c;
+  border: 4px solid #82f4ff;
   box-shadow: 0 3px 0 #76628f55;
   transform: rotate(12deg);
 }
@@ -893,7 +777,7 @@
   position: relative;
   overflow: hidden;
   padding: 27px 30px;
-  background: linear-gradient(115deg, #191f21, #13181b);
+  background: linear-gradient(115deg, #191b39, #10122b);
   border: 1px solid #30383b;
   border-radius: 7px;
   transition: border-color 0.25s;
@@ -928,9 +812,9 @@
 }
 .home-bio-tags span {
   padding: 5px 9px;
-  border: 1px solid #d4fa8c22;
-  color: #c0d4aa;
-  background: #d4fa8c05;
+  border: 1px solid #82f4ff22;
+  color: #b3e6ff;
+  background: #82f4ff05;
   border-radius: 3px;
   font:
     9px "JetBrains Mono",
@@ -942,14 +826,14 @@
   padding-right: 85px;
 }
 .home-bio-personal .home-bio-number {
-  color: #b9a3ef;
+  color: #b39aff;
 }
 .home-personal-symbol {
   position: absolute;
   right: 18px;
   top: 18px;
   font-size: 85px;
-  color: #b9a3ef24;
+  color: #b39aff24;
   line-height: 1;
 }
 .home-github-section {
@@ -986,20 +870,20 @@
   transform: translate(4px, -4px);
 }
 .home-navigation {
-  background: #0b0e11e8 !important;
+  background: #06081ae8 !important;
   backdrop-filter: blur(16px) !important;
 }
 .home-navigation .home-nav-logo {
-  color: #d4fa8c !important;
+  color: #82f4ff !important;
 }
 .home-navigation a[aria-current="page"] {
-  color: #d4fa8c !important;
-  background: #d4fa8c0c !important;
-  border-color: #d4fa8c33 !important;
+  color: #82f4ff !important;
+  background: #82f4ff0c !important;
+  border-color: #82f4ff33 !important;
 }
 .home-navigation a:focus-visible,
 .home-navigation button:focus-visible {
-  outline: 2px solid #d4fa8c !important;
+  outline: 2px solid #82f4ff !important;
   outline-offset: 4px;
 }
 @media (min-width: 1600px) {
@@ -1151,13 +1035,6 @@
     width: 100%;
     margin-bottom: 15px;
   }
-  .home-orbit {
-    inset: -10px -18px;
-  }
-  .home-workspace-label {
-    padding-bottom: 13px;
-    font-size: 8px;
-  }
   .home-code {
     font-size: 9px;
   }
@@ -1191,10 +1068,6 @@
   .home-editor-status {
     font-size: 7px;
     padding-inline: 11px;
-  }
-  .home-workspace-caption {
-    padding-top: 17px;
-    font-size: 8px;
   }
   .home-hero-bottom {
     gap: 14px;
@@ -1316,8 +1189,6 @@
     background: #fff;
     color: #111;
   }
-  .home-orbit,
-  .home-aura,
   .home-motion-toggle,
   .home-progress,
   .home-stack-ribbon {

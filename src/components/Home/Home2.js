@@ -17,7 +17,7 @@ export default function Home2({ still }) {
     >
       <Reveal className="home-about-heading">
         <div className="home-eyebrow">
-          <span className="home-index">02</span> ABOUT ME{" "}
+          <span className="home-index">03</span> ABOUT ME{" "}
           <span className="home-hairline" />
         </div>
         <h2 id="home-about-title">

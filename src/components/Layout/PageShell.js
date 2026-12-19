@@ -1,3 +1,4 @@
+import { Sky } from "../Home/Orbit";
 import React from "react";
 import { Link } from "react-router-dom";
 import { m } from "motion/react";
@@ -56,7 +57,7 @@ export function PageNext({ to, label, children }) {
 export default function PageShell({ children, className = "" }) {
   return (
     <main className={`home-page portfolio-page ${className}`}>
-      <div className="portfolio-grid-wash" aria-hidden="true" />
+      <Sky />
       <div className="home-shell portfolio-shell">{children}</div>
     </main>
   );

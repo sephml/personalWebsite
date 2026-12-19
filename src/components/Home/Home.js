@@ -17,6 +17,7 @@ import {
 import Home2 from "./Home2";
 import CodeWorkspace from "./CodeWorkspace";
 import { Reveal } from "./MotionPrimitives";
+import Orbit, { Sky } from "./Orbit";
 import "./Home.css";
 
 const ROLES = [
@@ -93,9 +94,8 @@ function HomeContent({ ready }) {
         aria-hidden="true"
       />
       <section className="home-hero" aria-labelledby="home-title">
-        <div className="home-hero-grid" aria-hidden="true" />
-        <div className="home-aura home-aura-one" aria-hidden="true" />
-        <div className="home-aura home-aura-two" aria-hidden="true" />
+        <Sky />
+        <div className="horizon" aria-hidden="true" />
         <div className="home-shell">
           <div className="home-hero-meta">
             <span>
@@ -139,7 +139,7 @@ function HomeContent({ ready }) {
                   <m.span variants={nameIntro}>
                     Sep
                     <span className="home-name-star" aria-hidden="true">
-                      ✳
+                      ✦
                     </span>
                   </m.span>
                 </span>
@@ -176,43 +176,9 @@ function HomeContent({ ready }) {
                 </Link>
               </m.div>
             </m.div>
-            <m.div
-              className="home-workspace-scene"
-              initial={{ opacity: 0, y: 35 }}
-              animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 35 }}
-              transition={{
-                duration: 0.8,
-                delay: 0.35,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-            >
-              <div className="home-orbit" aria-hidden="true">
-                <m.div
-                  className="home-orbit-ring"
-                  animate={{ rotate: still ? 0 : 360 }}
-                  transition={
-                    still
-                      ? { duration: 0 }
-                      : { duration: 75, repeat: Infinity, ease: "linear" }
-                  }
-                >
-                  <span />
-                  <span />
-                </m.div>
-                <div className="home-orbit-inner" />
-                <span className="home-orbit-cross home-orbit-cross-one">+</span>
-                <span className="home-orbit-cross home-orbit-cross-two">+</span>
-              </div>
-              <div className="home-workspace-label">
-                <span>THE WORKSPACE</span>
-                <span>〈 / 〉</span>
-              </div>
-              <CodeWorkspace still={still} />
-              <div className="home-workspace-caption">
-                <span className="home-caption-line" /> From interface to
-                inference.
-              </div>
-            </m.div>
+            <div className="flight">
+              <Orbit still={still} />
+            </div>
           </div>
           <div className="home-hero-bottom">
             <div className="home-location">
@@ -267,7 +233,7 @@ function HomeContent({ ready }) {
             <div className="home-stack-group" key={copy}>
               {STACK.map((tech) => (
                 <span key={tech}>
-                  <span className="home-stack-star">✳</span>
+                  <span className="home-stack-star">✦</span>
                   {tech}
                 </span>
               ))}
@@ -275,6 +241,22 @@ function HomeContent({ ready }) {
           ))}
         </div>
       </div>
+      <section className="lab home-shell">
+        <Reveal>
+          <div className="home-eyebrow">
+            <span className="home-index">02</span> THE WORKSPACE{" "}
+            <span className="home-hairline" />
+          </div>
+          <h2>
+            From interface
+            <br />
+            to <em>inference.</em>
+          </h2>
+        </Reveal>
+        <div className="home-workspace-scene">
+          <CodeWorkspace still={still} />
+        </div>
+      </section>
       <Home2 still={still} />
     </main>
   );

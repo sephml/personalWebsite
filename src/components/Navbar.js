@@ -49,7 +49,7 @@ function NavBar() {
         transition: "all 0.3s ease",
       }}
     >
-      <div className="container-custom">
+      <div className="home-shell">
         <div
           style={{
             display: "flex",
@@ -71,6 +71,22 @@ function NavBar() {
               textDecoration: "none",
             }}
           >
+            <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true">
+              <ellipse
+                cx="20"
+                cy="20"
+                rx="20"
+                ry="8"
+                transform="rotate(-35 20 20)"
+                stroke="#ac99ff"
+                fill="none"
+                strokeWidth="2"
+              />
+              <path
+                d="M20 1Q22 18 36 20Q22 22 20 39Q18 22 4 20Q18 18 20 1"
+                fill="#85faff"
+              />
+            </svg>
             sep.aminian
           </Link>
 
